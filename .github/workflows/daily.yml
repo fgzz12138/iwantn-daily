@@ -1,0 +1,54 @@
+name: IWANTN Sydney daily
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '32 6 * * *'
+      timezone: Australia/Sydney
+    - cron: '21 7 * * *'
+      timezone: Australia/Sydney
+    - cron: '17 8 * * *'
+      timezone: Australia/Sydney
+permissions:
+  contents: write
+concurrency:
+  group: daily-main
+  cancel-in-progress: false
+jobs:
+  issue:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 32
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Check date and existing editions
+        id: plan
+        run: |
+          python3 -m unittest -v
+          python3 daily.py plan
+      - name: Collect and verify public stories
+        if: steps.plan.outputs.new == 'yes'
+        run: python3 daily.py collect
+      - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25
+        if: steps.plan.outputs.new == 'yes'
+        with:
+          path: |
+            ${{ runner.temp }}/qwen.gguf
+            ${{ runner.temp }}/llama.tgz
+          key: iwantn-q4km-3605803b-b13171
+      - name: Write Chinese edition with verified local weights
+        if: steps.plan.outputs.new == 'yes'
+        run: bash engine.sh
+      - name: Check and publish data only
+        if: steps.plan.outputs.new == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 daily.py check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- feed.json "editions/$ISSUE_DAY.json"
+          git diff --cached --check
+          git commit -m "Sydney brief $ISSUE_DAY"
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:main
