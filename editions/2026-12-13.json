@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-13",
+  "number": 2,
+  "stories": [
+    {
+      "source": "Phoronix",
+      "title": "Linux 7.5 To Treat Intel GPU D Series \"Crescent Island\" Driver Support As Stable",
+      "date": "2026-12-11",
+      "topic": "AI 集群",
+      "url": "https://www.phoronix.com/news/Linux-7.5-Intel-CRI-Stable",
+      "headline": "Linux 7.5 将 Intel GPU D 系列列为稳定支持",
+      "summary": "Linux 7.5 内核团队宣布将 Intel D 系列 GPU 的驱动支持视为稳定，不再需要通过模块参数启用。",
+      "explain": "模块参数是指在系统启动时通过配置项开启某项功能，类似开关，以前需手动打开才能使用，现在默认开启。",
+      "onsite": "在 AI 服务器机房中，运维人员发现新版本内核可直接识别 D 系列 GPU，无需额外配置，简化了部署流程。",
+      "question": "D 系列 GPU 的驱动支持何时正式进入稳定阶段？"
+    },
+    {
+      "source": "ServeTheHome",
+      "title": "Intel Arc Pro B70 Review: Fighting For Workstation Inference",
+      "date": "2026-12-11",
+      "topic": "AI 集群",
+      "url": "https://www.servethehome.com/intel-arc-pro-b70-review-fighting-for-workstation-inference/",
+      "headline": "英特尔推出Arc Pro B70工作站显卡用于AI推理",
+      "summary": "英特尔推出Arc Pro B70显卡，专为工作站AI推理设计，配备32GB显存和Battlemage GPU核心。",
+      "explain": "Battlemage是英特尔专为AI推理优化的GPU架构，能高效处理矩阵运算，提升AI模型计算速度。",
+      "onsite": "现场观察到，用户在搭建本地AI推理系统时，普遍选择Arc Pro B70作为性价比高的入门方案，因其显存容量与NVIDIA同类产品相比更便宜。",
+      "question": "Arc Pro B70的32GB VRAM是否支持所有大型AI模型的运行？"
+    }
+  ]
+}
