@@ -1,6 +1,11 @@
 name: IWANTN Sydney daily
 on:
   workflow_dispatch:
+    inputs:
+      dry:
+        description: 'Full test, no publication'
+        type: boolean
+        default: false
   schedule:
     - cron: '32 6 * * *'
       timezone: Australia/Sydney
@@ -16,6 +21,8 @@ concurrency:
 jobs:
   issue:
     if: github.ref == 'refs/heads/main'
+    env:
+      CHECK_ONLY: ${{ inputs.dry && 'true' || 'false' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 32
     steps:
@@ -41,7 +48,7 @@ jobs:
         if: steps.plan.outputs.new == 'yes'
         run: bash engine.sh
       - name: Check and publish data only
-        if: steps.plan.outputs.new == 'yes'
+        if: steps.plan.outputs.new == 'yes' && !inputs.dry
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

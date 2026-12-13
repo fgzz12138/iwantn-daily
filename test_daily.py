@@ -18,3 +18,15 @@ class TestPublication(unittest.TestCase):
     def test_dst(self):
         self.assertEqual(d.datetime(2026,12,13,tzinfo=d.SYD).utcoffset(),timedelta(hours=11))
         self.assertEqual(d.datetime(2027,6,13,tzinfo=d.SYD).utcoffset(),timedelta(hours=10))
+
+    def test_lessons(self):
+        from lessons import lesson,BANK
+        for i in range(len(BANK)):
+            obj=lesson(d.BASE+timedelta(days=i+1))
+            for k in ('samples','notes','choices','english'):
+                self.assertEqual(len(obj[k]),2)
+            self.assertTrue(obj['ref'].startswith('https://'))
+            self.assertTrue(obj['video'].startswith('https://'))
+    def test_reporting(self):
+        for edit in [dict(onsite='一线人员发现机器掉线'),dict(title='Network Review',headline='新品发布会评测')]:
+            with self.assertRaises(ValueError):d.validate(dict(self.item,**edit),d.BASE)
