@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/mark.svg"><meta name="referrer" content="no-referrer"><title>IWANTN · 002 ｜ BMC 能进，为什么 SSH 连不上？</title>
+<style>
+:root{color-scheme:dark;--bg:#101314;--fg:#f2f5f0;--p:#c5d1ce;--sub:#98aaa6;--g:#bdf880;--line:#2b3836;--panel:#19211f;--mono:Consolas,monospace;scroll-padding-top:83px}
+*{box-sizing:border-box}body,h1,h2,h3,p,pre,figure{margin:0}body{background:var(--bg);color:var(--fg);font:16px/1.85 "Segoe UI","Microsoft YaHei",sans-serif}body.light{color-scheme:light;--bg:#fafbf6;--fg:#17241f;--p:#32493f;--sub:#52675f;--line:#d4ded6;--panel:#edf2e9;--g:#316718}
+a,button{font:inherit;color:inherit;text-decoration:none}button,summary{cursor:pointer}button{border:1px solid var(--line);padding:8px 14px;background:transparent;border-radius:9px}button:hover,summary:hover,a:hover{color:var(--g)}:focus-visible{outline:3px solid #62bdb3;outline-offset:3px}
+header{position:sticky;top:0;background:var(--bg);z-index:3;border-bottom:1px solid var(--line)}.wrap{width:min(1080px,91%);margin:auto}.bar,.row,.brand,.tabs,.tags{display:flex;align-items:center;gap:12px}.bar{height:65px}.brand{font:bold 21px Arial;letter-spacing:.6px}.brand svg{width:31px}.bar span{font-size:14px;color:var(--sub);margin-left:12px}.bar button{margin-left:auto;font-size:14px;padding:4px 12px}#meter{position:absolute;bottom:-1px;height:2px;background:var(--g);width:0}
+.row{justify-content:space-between;flex-wrap:wrap;margin:30px 0 18px}.k{font:600 13px/1.5 var(--mono);color:var(--g);letter-spacing:1px}.meta,small,figcaption,footer{color:var(--sub);font-size:14px}.hero{display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:20px;padding:36px 38px;border-radius:18px;border:1px solid #354e43;background:radial-gradient(ellipse at 94% 60%,#19443f55,transparent 60%),linear-gradient(110deg,#1d3028,#101e21);color:#f5f9f2}.hero .k{color:#bdf880}h1{font-size:clamp(28px,3.4vw,43px);line-height:1.3;letter-spacing:-.8px;margin:12px 0}.hero p{color:#c6d7d0;max-width:28em}.hero a,button[aria-pressed=true]{background:#bdf880;color:#132411;border-color:#bdf880;font-weight:650}.hero a{padding:8px 17px;display:inline-block;margin-top:22px;font-size:15px;border-radius:9px}.hero .alt{color:#def2e9;background:none}.diagram{display:block;width:100%}.layout{display:grid;grid-template-columns:218px minmax(0,1fr);gap:54px;margin:40px auto 0}aside{position:sticky;top:100px;align-self:start}aside a{display:block;border-left:2px solid var(--line);padding:8px 0 9px 15px;font-size:15px;line-height:1.6}aside a.active{border-color:var(--g);color:var(--g)}aside small{display:block;font:13px/1.8 var(--mono)}aside .k{margin-bottom:14px}
+article{min-width:0}section{padding-bottom:32px;margin-bottom:33px;border-bottom:1px solid var(--line)}h2{font-size:clamp(22px,2.4vw,29px);line-height:1.45;letter-spacing:-.4px;margin:9px 0 14px}h3{font-size:17px}p{color:var(--p);margin-top:12px}strong{color:var(--fg)}.note{padding-left:16px;border-left:3px solid var(--g);margin:18px 0}.note b{color:var(--g);margin-right:10px}.tags{flex-wrap:wrap;gap:4px 18px;margin-top:14px}.tags a{font-size:14px;color:var(--g);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}.tags a:after{content:" ↗"}details{margin-top:16px;border-top:1px solid var(--line);padding-top:13px}summary{font-weight:600;font-size:15px}details p{font-size:15px}code,pre{font-family:var(--mono)}code{background:var(--panel);padding:1px 4px;border-radius:4px}
+.diagram text{font:14px var(--mono);fill:#d7e7e3}.diagram .accent{fill:#bdf880}.panel{margin:20px 0;border:1px solid var(--line);padding:20px;background:var(--panel);border-radius:13px}.tabs{flex-wrap:wrap;gap:8px}.tabs button{font-size:14px;border:1px solid var(--sub)}.tabs button[aria-pressed=true]{border-color:#bdf880}.plug{display:flex;justify-content:center;gap:6px;align-items:center;margin:20px auto 14px;flex-wrap:wrap}.plug span{width:7.2%;max-width:48px;height:23px;border:2px solid #7e918e;background:#0e1718;border-radius:3px;position:relative}.plug span:after{content:"";position:absolute;inset:5px 3px;border-top:3px dotted #71827f}.plug .sel{border-color:#bdf880;box-shadow:0 0 0 2px #558041;background:#304b36}.plug .sel:after{border-color:#bdf880}.plug span:first-child,.plug span:nth-child(3){margin-right:2%}.plug span:nth-child(n+4){height:16px}.plug span:nth-child(n+4):after{border-top:2px solid #889d98}.spec{font:600 16px/1.6 var(--mono);color:var(--g);margin-top:16px}.lab{background:#0a1113;padding:19px;border-radius:10px;color:#e0ece9;margin:17px 0}.lab small{color:#adc2bb}.lab pre{font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;margin:9px 0 12px}.lab b{color:#bef98c}.lab .label{color:#a7cbff}.answer{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:15px;color:var(--p)}.answer:empty{display:none}.options{display:grid;gap:8px;margin-top:12px}.options button{text-align:left;line-height:1.6;font-size:15px;border-color:var(--sub)}.steps{padding-left:22px;color:var(--p)}li{margin:8px 0}.steps li::marker{color:var(--g)}footer{padding:0 0 40px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.copy{margin-top:14px;font-size:14px}#report{font-size:15px}#copied{font-size:14px;color:var(--g)}@media(max-width:850px){.hero{padding:26px;grid-template-columns:1fr 1fr}.layout{grid-template-columns:1fr;gap:22px;margin-top:23px}aside{position:static;display:flex;gap:6px;flex-wrap:wrap}aside .k,aside small{display:none}aside a{border:0;padding:4px 7px;font-size:14px}aside a.active{background:var(--panel);border-radius:6px}}
+@media(max-width:680px){.hero{grid-template-columns:1fr;padding:22px;gap:8px}.diagram{max-width:410px;margin:auto}.row{gap:3px;margin:20px 0 14px}.bar{height:56px;gap:5px}.bar span{margin:0 0 0 5px;font-size:12px}.brand{font-size:17px;gap:6px}.brand svg{width:26px}.meta{font-size:13px}.panel,.lab{padding:15px}.tabs button{padding:8px 10px}.plug{gap:4px}.lab pre{font-size:14px}.hero a{margin-top:14px;padding:8px 10px}section{margin-bottom:24px;padding-bottom:23px}.wrap{width:92%}body{overflow-wrap:anywhere}.hero{grid-template-columns:minmax(0,1fr)}}
+
+[hidden]{display:none!important}.bar a:not(.brand){font-size:14px}.bar span{color:var(--g)}
+.picker,.srow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+.picker{font-size:14px;margin-bottom:20px}.picker button,.srow button{padding:4px 10px;font-size:14px}.picker small{margin-left:auto}
+select{font:inherit;background:var(--panel);color:var(--fg);border:1px solid var(--line);padding:5px;border-radius:7px}
+.coverLab{min-width:0;overflow-wrap:anywhere;border:1px solid #334844}
+#daily,#exercise,#english{scroll-margin-top:6px}
+article,.hero{overflow-wrap:anywhere}.hero>div{min-width:0}article a{overflow-wrap:anywhere}
+@media(max-width:850px){aside>div:not(.k){display:contents}.bar{gap:16px}}@media(max-width:640px){.picker{gap:7px}.picker small{order:4;width:100%;margin-left:0}.bar span{display:none}.bar{gap:12px}.bar a:not(.brand),.bar button{font-size:13px}.bar button{padding:5px}.hero a{font-size:14px}.brand{font-size:16px}.row{margin-top:14px;margin-bottom:10px}.srow{gap:6px}.srow .k{font-size:12px}}
+@media(max-width:390px){.bar{gap:8px}.brand svg{width:21px}.bar a:not(.brand),.bar button{font-size:12px}.brand{font-size:15px}.bar button{padding:4px}.bar{height:auto;min-height:55px;flex-wrap:wrap}}
+</style></head>
+<body id="top"><header><div class="wrap bar"><a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#bbf86b"/><path fill="#152110" d="M6 11h6l4 18h-6zm10 0h6l4 18h-6zm11 0h7l-4 14z"/></svg>IWANTN</a><span>每日简报</span><a href="#sop">SOP 知识库</a><a href="#skills">个人能力</a><span hidden></span><button id="mode">切换浅色</button></div><div id="meter"></div></header>
+<main class="wrap">
+<div class="row"><div class="k" id="edition">FIELD NOTES　/　002</div><div class="meta" id="stamp">2026 年 12 月 13 日　·　悉尼早刊　·　约 6 分钟，另有练习</div></div>
+<div class="picker"><label>往期简报 <select id="editions" aria-label="选择早刊日期"></select></label><small role="status" id="state">核对最新一期…</small><button id="refresh">刷新</button></div><div class="hero"><div><div class="k">AI INFRASTRUCTURE　/　NETWORKS</div><h1>BMC 能进，<br>为什么 SSH 连不上？</h1><p>同一台服务器，两条管理路径。读一次技嘉 B300 的规格表，再进模拟终端，判断现场下一步该查哪里。</p><a href="#daily">开始阅读 ↓</a><a href="#lab" class="alt">直接做练习 ↘</a></div>
+<svg viewBox="0 0 414 236" class="diagram" role="img" aria-label="教学拓扑。管理电脑经过带外网络到 BMC 正常。另一条主机网络到 Ubuntu 连接失败，故障点尚未确定。">
+<defs><pattern width="14" height="14" id="dots" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".85" fill="#68938e" opacity=".45"/></pattern></defs>
+<rect width="414" height="236" fill="url(#dots)"/><g stroke="#75958f" fill="#132226" stroke-width="1.5"><rect x="9" y="96" width="62" height="41" rx="4"/><path d="M3 143h74l-6 4H10Z"/><rect x="269" y="19" width="139" height="198" rx="9"/><rect x="282" y="48" width="113" height="52" rx="5"/><rect x="282" y="137" width="113" height="53" rx="5"/></g>
+<g fill="none" stroke-width="2.3"><path d="M72 109H89Q102 109 102 96V80Q102 68 114 68H282" stroke="#bdf880"/><path d="M72 127H89Q102 127 102 140V156Q102 168 114 168H282" stroke="#f6b478" stroke-dasharray="6 5"/></g>
+<g text-anchor="middle"><text x="40" y="122">PC</text><text x="191" y="56" class="accent">带外管理网</text><text x="191" y="91">HTTPS 正常</text><text x="191" y="155">主机网络</text><text x="191" y="191" style="fill:#ffc793">SSH 超时</text><text x="338" y="39">SERVER</text><text x="338" y="70" class="accent">BMC</text><text x="338" y="89">MLAN</text><text x="338" y="159">Ubuntu</text><text x="338" y="179">eno1</text></g>
+<circle cx="282" cy="68" r="4.5" fill="#bdf880"/><circle cx="282" cy="168" r="4.5" fill="#f8b46d"/></svg></div>
+<div class="layout"><aside aria-label="本期目录"><div class="k">本期目录</div><a href="#daily"><small>每日动态</small>技术快读</a><div id="autoLinks" hidden><a href="#exercise"><small>Linux 与机房</small>现场练习</a><a href="#english"><small>交接</small>英文回报</a></div><div class="original"><a href="#news"><small>01　行业观察</small>1.6T 看什么</a><a href="#ports"><small>02　服务器与布线</small>认清三组端口</a><a href="#lab"><small>03　Linux 实操</small>模拟现场排查</a><a href="#team"><small>04　工具与协作</small>回报给技术团队</a></div></aside>
+<article><div id="daily"></div><div class="original">
+<section id="news"><div class="k">01　/　行业观察　·　12 月 9 日</div><h2>以太网迈向 1.6T，机柜里的 800G 会变吗？</h2>
+<p><strong>速读</strong>　IEEE 批准了 802.3dj-2026，涵盖 1.6 Tb/s 以太网，也涉及 200G、400G 和 800G 的物理层规范。消息里最值得记住的是单位和协议。</p>
+<p><strong>新手解读</strong>　1.6 Tb/s 等于 1600 Gb/s，标称速率是 800 Gb/s 的两倍。这里的小写 b 表示 bit。要换算成字节，先除以 8。实际传文件还会受到协议开销、存储和对端能力的影响。</p>
+<p class="note"><b>现场关联</b>看到「800G」先在端口表里找协议栏。InfiniBand 和 Ethernet 都可能出现在一款设备的规格里。新标准获批，已装的网卡和光模块仍按原有能力工作。</p>
+<details><summary>为什么 AI 训练会关心网速？</summary><p>想象两台服务器各算完一部分数据，接下来要把结果交换给对方。如果每轮都要等传输完成，GPU 就会花时间等网络。更快的链路有机会缩短等待，但训练能快多少，还取决于每轮要传多少、拓扑和拥塞情况。</p><p>下面的 NVIDIA 案例讲的是 Lambda 的 GB300 机架，和本期技嘉 HGX B300 规格分开看。读厂商文章时，可以先找它测了哪段网络、跟谁对比，再看性能数字。</p><div class="tags"><a href="https://blogs.nvidia.com/blog/lambda-photonics/">NVIDIA · Lambda 案例，11 月 16 日</a></div></details>
+<div class="tags"><a href="https://www.ieee802.org/3/B400G/email/msg02026.html">IEEE 工作组 · 标准获批原文</a></div></section>
+<section id="ports"><div class="k">02　/　服务器与布线</div><h2>看一眼技嘉 B300 的规格，哪一组口能进 BMC？</h2>
+<p><strong>速读</strong>　以搭载 HGX B300 的 GIGABYTE G894-SD3-AAX7 为例，规格表分开列了管理口、主机 LAN 和 GPU 高速网络口。点下面三组名称，看看每组在管什么。</p>
+<div class="panel"><div class="tabs" id="portswitch"><button aria-pressed="true">管理口</button><button aria-pressed="false">主机 LAN</button><button aria-pressed="false">GPU 网络</button></div>
+<div class="plug" aria-hidden="true"><span class="sel"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<small>按功能分组示意，实际位置请查对应型号的端口图。</small><div aria-live="polite"><div id="spec" class="spec"></div><p id="meaning"></p></div></div>
+<p class="note"><b>现场关联</b>假设你能打开 BMC 网页，说明这次从你的电脑到 BMC 的访问成功了。Ubuntu 用的可能是另一张网卡、另一个 IP，甚至另一台交换机。查 SSH 时，要先确认团队给的是哪个地址。</p>
+<details><summary>光模块插在哪，能看出这条线用来做什么吗？</summary><p>OSFP 描述模块的外形和接口规格。它能帮你认出硬件类型。要确定这根线用于训练、存储还是别的业务，还要把本机端口号、线缆两端标签、对端交换机端口和网络规划对应起来。看到灯不闪，先查该型号的灯义，有些灯表示活动量。</p></details>
+<div class="tags"><a href="https://www.gigabyte.com/Enterprise/GPU-Server/G894-SD3-AAX7">技嘉 · 核对 LAN 和 GPU Networking</a><a href="https://www.gigabyte.com/FileUpload/Global/WebPage/1052/NVIDIA-GPU-Solution.pdf#page=5">技嘉 · 图册第 5 页</a></div></section>
+<section id="lab"><div class="k">03　/　LINUX 实操　·　交互练习</div><h2>SSH 超时，先读懂终端里的两行证据</h2>
+<p>假设 BMC 网页能打开，你也已通过远程控制台进入 Ubuntu。交付表写着主机管理口为 <code>eno1</code>，预期 IPv4 是 <code>192.0.2.25/24</code>。试着比较三种情况，每次只换一组输出。</p>
+<div class="panel"><div id="cases" class="tabs"><button aria-pressed="true">现场 A</button><button aria-pressed="false">现场 B</button><button aria-pressed="false">现场 C</button></div>
+<div class="lab"><small>Ubuntu　/　模拟输出节选　·　不连接设备</small><pre id="term" aria-live="polite"></pre></div>
+<h3>哪一步最有依据？</h3><div id="choices" class="options"><button aria-pressed="false">核对物理链路及交换机对端状态</button><button aria-pressed="false">核对 IPv4 地址的分配方式</button><button aria-pressed="false">继续核对到客户端的路由和 SSH 服务</button></div>
+<div class="answer" role="status" id="explain"></div></div>
+<details><summary>逐个读懂 ip、-br、-4 和 /24</summary><p><code>ip</code> 是 Linux 的网络管理工具。<code>-br</code> 是 brief，要求简短输出。<code>link</code> 看接口状态。<code>addr</code> 看地址。<code>show dev eno1</code> 只显示名为 eno1 的接口。</p><p><code>-4</code> 只看 IPv4。<code>/24</code> 表示前 24 位是网络前缀，对应掩码 <code>255.255.255.0</code>。现场应使用实际规划，示例地址不能照抄。</p><p><code>UP</code> 出现在尖括号内说明管理员已启用接口，<code>LOWER_UP</code> 表示驱动报告底层链路已建立。接口启用时仍可能没有载波。三个模拟场景都假设普通物理网卡直接配置 IPv4，若现场有 bond、bridge 或 VLAN，地址可能配置在上层接口。</p></details>
+<div class="tags"><a href="https://www.kernel.org/doc/html/latest/networking/operstates.html">Linux 内核 · 链路状态</a><a href="https://man7.org/linux/man-pages/man8/ip.8.html">ip 命令手册</a></div></section>
+<section id="team"><div class="k">04　/　工具与协作</div><h2>把「连不上」说得更有用</h2>
+<p><strong>今天的工具　ethtool</strong>　直接运行 <code>ethtool eno1</code> 可以查询网卡状态。找到 <code>Link detected</code>，它能帮你判断驱动有没有检测到链路。看到 <code>no</code> 时，单凭这一行还不能认定光纤坏了。</p>
+<p>假如同事在远程协助，你可以这样回报。切换上面的现场，下面的英文示例也会一起变。</p>
+<div class="panel"><div class="k" id="which"></div><p id="report" lang="en" aria-live="polite"></p><button class="copy" id="copy">复制英文示例</button> <span id="copied" role="status"></span></div>
+<details><summary>看视频时，先找 Speed 和 Link detected</summary><p>推荐 Ozzoy Bits 的英文短教程。先看演示者怎么选接口，再暂停画面，找出速率和链路状态。即使速度符合预期，仍然需要单独确认地址与服务。</p><div class="tags"><a href="https://www.youtube.com/watch?v=6iHpIrRfbYk">YouTube · Check NIC Speed &amp; Duplex in Linux</a></div></details>
+<div class="tags"><a href="https://www.baeldung.com/linux/physical-state-network-connector">Baeldung · 对照有无链路的输出</a><a href="https://man7.org/linux/man-pages/man8/ethtool.8.html">ethtool 手册</a></div></section>
+</div></article></div>
+<footer><span>IWANTN　·　AI 辅助整理，事实以原文为准。模拟练习不计入个人评估。</span><a href="#top">回到顶部 ↑</a></footer></main>
+<script id="starter" type="application/json">{
+  "date": "2026-12-13",
+  "number": 2,
+  "stories": [
+    {
+      "source": "Phoronix",
+      "title": "Linux 7.5 To Treat Intel GPU D Series \"Crescent Island\" Driver Support As Stable",
+      "date": "2026-12-11",
+      "topic": "Linux 与工具",
+      "url": "https://www.phoronix.com/news/Linux-7.5-Intel-CRI-Stable",
+      "headline": "Intel D 系列 GPU 为何还要看内核版本？",
+      "summary": "据 Phoronix 报道，面向 Linux 7.5 的 Xe 驱动更新计划取消 Crescent Island 显卡的强制探测要求。这项变化仍在推进中。",
+      "explain": "force_probe 是驱动的试用开关。内核里有支持某块显卡的代码，和驱动默认能接管这块卡，可能相隔好几个版本。",
+      "onsite": "两台服务器装了同一版 Ubuntu，识别硬件的结果却不同。交接时可一起核对正在运行的内核版本、驱动和设备型号。本文的参数只涉及 Intel Xe。",
+      "question": "原文写的是计划进入 Linux 7.5，还是当前已装内核的行为？"
+    },
+    {
+      "source": "ServeTheHome",
+      "title": "Intel Arc Pro B70 Review: Fighting For Workstation Inference",
+      "date": "2026-12-11",
+      "topic": "AI 集群",
+      "url": "https://www.servethehome.com/intel-arc-pro-b70-review-fighting-for-workstation-inference/",
+      "headline": "32 GB 显存能告诉你多少推理性能？",
+      "summary": "ServeTheHome 测试了 Intel Arc Pro B70 参考显卡。这块工作站显卡搭载 32 GB 显存，评测关注它在本地 AI 推理中的表现。",
+      "explain": "VRAM 是显卡直接使用的内存。模型权重、运行时的中间数据和对话缓存都要占空间。能装下模型后，还得单独测每秒生成多少内容。",
+      "onsite": "读评测时先记下模型、精度、上下文长度和并发数，再比较速度。工作站单卡的数字不能直接代入多台 B300 组成的集群。",
+      "question": "如果两张卡显存一样大，哪组测试能告诉你同时服务多人时的速度？"
+    }
+  ]
+}
+</script><script>
+const by=id=>document.getElementById(id);
+const ports=[
+['1 × Management LAN · 最高 1 Gb/s','这个专用管理口通向 BMC。BMC 是独立的管理控制器，能提供硬件状态和远程管理功能。主机操作系统卡住时，只要控制器还有供电且管理网络可达，就有机会通过这条路检查。'],
+['2 × 10 Gb/s LAN · Intel X710-AT2','这两口可以交给主机操作系统使用。团队如果把管理 IP 配在其中一口，SSH 就可能通过它进入 Ubuntu。具体用途、Linux 接口名和端口号要现场核对。'],
+['8 × OSFP · ConnectX-8','技嘉列出的每口模式包括 800 Gb/s XDR InfiniBand 或双 400 Gb/s Ethernet。两种写法都涉及 800G 的总量，却对应不同的协议和链路组织。这个例子说明只看速率很容易选错。']];
+const cases=[
+['DOWN','NO-CARRIER,BROADCAST,MULTICAST,UP','no','（没有 IPv4 输出）','接口已启用，但驱动没检测到链路。先核对端口映射和对端状态，再由现场团队按流程检查介质。现在还分不出是对端、线缆、模块还是端口问题。','eno1 is enabled but reports no carrier. Could you confirm the switch port and its link state?'],
+['UP','BROADCAST,MULTICAST,UP,LOWER_UP','yes','（没有 IPv4 输出）','底层链路已建立，但这个接口没有显示预期 IPv4。先确认交付要求是 DHCP 自动分配还是静态地址，再核对配置。别直接把示例地址写进机器。','eno1 has link but no IPv4 address. Should it use DHCP or a static address?'],
+['UP','BROADCAST,MULTICAST,UP,LOWER_UP','yes','eno1    UP    192.0.2.25/24','链路和地址符合本题的规划。接下来可以查看到客户端的返回路由、SSH 是否监听，并与团队核对访问策略。仅凭这三条输出还不能确定超时原因。','eno1 has link and the expected IPv4 address. Could we verify the return route, SSH listener and access policy?']];
+let current=0;
+function buttonGroup(id,fn){const buttons=[...by(id).querySelectorAll('button')];const pick=i=>{buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));if(i>=0)fn(i)};buttons.forEach((b,i)=>b.onclick=()=>pick(i));return pick}
+const choosePort=buttonGroup('portswitch',i=>{by('spec').textContent=ports[i][0];by('meaning').textContent=ports[i][1];document.querySelectorAll('.plug span').forEach((el,j)=>el.classList.toggle('sel',(j===0?0:j<3?1:2)===i))});
+const answer=buttonGroup('choices',i=>{by('explain').textContent=i===current?'判断正确。'+cases[current][4]:['先看 Link detected。链路都没有建立，改 IP 或检查 SSH 暂时无法解决这一点。','已经检测到链路，再找一下 eno1 的 IPv4 输出。','看最后一条命令，接口的 IPv4 已经和交付表一致。'][current]+' 可以再选一次。'});
+const selectCase=buttonGroup('cases',i=>{current=i;const [state,flags,link,ip,reason,en]=cases[i];answer(-1);by('explain').textContent='';by('copied').textContent='';
+const box=by('term');box.replaceChildren();function line(tag,s){const e=document.createElement(tag);e.textContent=s+String.fromCharCode(10);box.append(e)}
+line('span','$ ip -br link show dev eno1');line('b','eno1  '+state+'  02:00:00:00:00:25');line('b','<'+flags+'>');line('span','');line('span','$ ethtool eno1');line('b','Link detected: '+link);line('span','');line('span','$ ip -br -4 addr show dev eno1');line('b',ip);
+by('which').textContent='现场 '+['A','B','C'][i]+'　/　英文回报';by('report').textContent='The BMC web console is reachable, but SSH to the host times out. '+en});
+choosePort(0);selectCase(0);
+by('copy').onclick=async()=>{try{await navigator.clipboard.writeText(by('report').textContent);by('copied').textContent='已复制'}catch{const r=document.createRange();r.selectNodeContents(by('report'));const s=window.getSelection();s.removeAllRanges();s.addRange(r);by('copied').textContent='已选中，请按 Ctrl+C 或 ⌘C'}};
+by('mode').onclick=()=>{by('mode').textContent=document.body.classList.toggle('light')?'切换深色':'切换浅色'};
+document.querySelectorAll('a[href^="https:"]').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer'});
+
+(()=>{
+const el=id=>document.getElementById(id);
+const legacy=()=>['#sop','#skills','#001'].includes(location.hash);
+const classic=legacy();
+addEventListener('hashchange',()=>{if(classic!==legacy())location.reload()});
+if(classic){
+ document.querySelector('style').remove();
+ document.body.replaceChildren();
+ const root=document.createElement('div');root.id='root';document.body.append(root);
+ const css=document.createElement('link');css.rel='stylesheet';css.href='/assets/index-DafZ5H2H.css';document.head.append(css);
+ const script=document.createElement('script');script.type='module';script.src='/assets/index-By6HPK9P.js';document.body.append(script);
+ return;
+}
+const read=(key,def)=>{try{return JSON.parse(localStorage.getItem('iwantn.'+key))??def}catch{return def}};
+const save=(key,val)=>{try{localStorage.setItem('iwantn.'+key,JSON.stringify(val));return true}catch{return false}};
+function theme(on){document.body.classList.toggle('light',on);el('mode').textContent=on?'切换深色':'切换浅色'}
+theme(read('light',false));el('mode').onclick=()=>{const on=!document.body.classList.contains('light');theme(on);save('light',on)};
+const base='https://raw.githubusercontent.com/fgzz12138/iwantn-daily/main/';
+const fmt=new Intl.DateTimeFormat('en-CA',{timeZone:'Australia/Sydney',year:'numeric',month:'2-digit',day:'2-digit',hourCycle:'h23',hour:'2-digit'});
+function cutoff(now=new Date()){
+ const {year,month,day,hour}=Object.fromEntries(fmt.formatToParts(now).map(x=>[x.type,x.value]));
+ return new Date(Date.UTC(+year,+month-1,+day-(+hour<8?1:0))).toISOString().slice(0,10)
+}
+const start='2026-12-13',seed=JSON.parse(el('starter').textContent);
+const make=(tag,txt,cls)=>{const obj=document.createElement(tag);if(txt)obj.textContent=txt;if(cls)obj.className=cls;return obj};
+const p=(label,body)=>{const obj=make('p');obj.append(make('strong',label+'　'),document.createTextNode(body));return obj};
+const button=(title,act)=>{const b=make('button',title);b.onclick=act;return b};
+const external=(txt,href)=>{const a=make('a',txt);if(new URL(href).protocol!=='https:')throw Error('link');a.href=href;a.target='_blank';a.rel='noreferrer noopener';return a};
+const sources=(...as)=>{let node=make('div','','tags');node.append(...as);return node};
+const validDate=d=>typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d)&&d>=start;
+function valid(x){
+ if(!x||!validDate(x.date)||!Number.isInteger(x.number)||!Array.isArray(x.stories)||!x.stories.length||x.stories.length>2)return false;
+ if(!x.stories.every(s=>['headline','title','summary','explain','onsite','url','source','date','topic','question'].every(k=>typeof s[k]==='string'&&s[k].length>0&&s[k].length<550)&&/^https:\/\/[a-z0-9.-]+\//i.test(s.url)))return false;
+ if(x.date===start)return true;
+ const l=x.lab;
+ return l&&['title','task','cmd','why','ref','video'].every(k=>typeof l[k]==='string')&&/^https:\/\//.test(l.video)&&/^https:\/\//.test(l.ref)&&[0,1].includes(l.first)&&['samples','notes','choices','english'].every(k=>Array.isArray(l[k])&&l[k].length===2&&l[k].every(z=>typeof z==='string'))
+}
+async function get(path){
+ const r=await fetch(base+path,{referrerPolicy:'no-referrer',credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(10000)});
+ if(!r.ok)throw Error('network');
+ const text=await r.text();if(text.length>500000)throw Error('size');return JSON.parse(text)
+}
+const dates=el('editions'),status=el('state'),daily=el('daily'),hero=document.querySelector('.hero'),original=hero.cloneNode(true);
+const titleOf=i=>'第 '+String(i.number).padStart(3,'0')+' 期';
+let selected='',view='',latest='',sequence=0,available=new Set([start]),all=new Map([[start,seed]]);
+function include(feed){
+ for(const d of feed.dates||[])if(validDate(d))available.add(d);
+ for(const i of feed.recent||[])if(valid(i)){all.set(i.date,i);available.add(i.date)}
+}
+function menu(){
+ const current=cutoff();dates.replaceChildren(new Option('最新一期',''));
+ for(let day of [...available].filter(d=>d<=current).sort().reverse())dates.add(new Option(day,day));
+ dates.add(new Option('第 001 期 · 从光纤看网络','001'));dates.value=selected;
+}
+function story(s,n,i){
+ const a=make('section'),row=make('div','','srow'),key='daily.'+i.date+'.'+n;
+ row.append(make('div',s.topic+'　/　'+s.source+'　·　'+s.date,'k'));
+ const b=button('',()=>{if(save(key,!read(key,false)))bookmark();else b.textContent='本机未保存'});
+ function bookmark(){const active=read(key,false);b.textContent=active?'★ 已收藏':'☆ 收藏';b.setAttribute('aria-pressed',String(active))}
+ bookmark();row.append(b);a.append(row,make('h2',s.headline),p('速读',s.summary),p('新手解读',s.explain));
+ const note=p('现场关联',s.onsite);note.className='note';a.append(note);
+ const more=make('details');more.append(make('summary','带着问题读原文'),make('p',s.question),sources(external(s.title,s.url)));
+ a.append(more,sources(external(s.source+' 原文',s.url)));return a
+}
+function section(k,title){const node=make('section');node.append(make('div',k,'k'),make('h2',title));return node}
+function practice(l){
+ const pane=section('实操　/　交互练习',l.title);pane.id='exercise';pane.append(make('p',l.task));
+ const board=make('div','','panel'),buttons=make('div','','tabs'),box=make('div','','lab'),out=make('pre'),explain=make('div','','answer'),opts=make('div','','options'),hint=make('p');
+ const language=section('工具与协作　/　现场英语','怎么向技术团队回报？');language.id='english';
+ const copy=button('复制英文示例',async()=>{try{await navigator.clipboard.writeText(hint.textContent);copy.textContent='已复制'}catch{copy.textContent='请选中上方文字手动复制'}});copy.className='copy';hint.lang='en';language.append(hint,copy);
+ const choose=i=>{[...buttons.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));out.textContent='$ '+l.cmd+'\n\n'+l.samples[i];hint.textContent=l.english[i];copy.textContent='复制英文示例';explain.textContent='';opts.replaceChildren();l.choices.forEach((c,j)=>{const btn=button(c,()=>{[...opts.children].forEach(b=>b.setAttribute('aria-pressed',String(btn===b)));explain.textContent=(i===j?'判断正确。':'再核对一下输出。')+l.notes[i]});opts.append(btn)})};
+ buttons.append(button('现场 A',()=>choose(0)),button('现场 B',()=>choose(1)));explain.setAttribute('role','status');out.setAttribute('aria-live','polite');
+ box.append(make('small','模拟终端　·　只读教学示例'),out);board.append(buttons,box,make('h3','哪一种判断符合这份输出？'),opts,explain);choose(l.first);
+ const details=make('details');details.append(make('summary','看懂命令和判断依据'),make('p',l.why),sources(external('命令参考',l.ref)));
+ pane.append(board,details,sources(external('参考手册',l.ref),external(l.video.includes('learnlinux')?'视频 · Linux 网络基础':l.video.includes('yFSDB')?'视频 · 机房探访':'视频 · 网卡状态',l.video)));return [pane,language]
+}
+function draw(i){
+ if(!valid(i))throw Error('data');
+ const starter=i.date===start;
+ const blocks=i.stories.map((s,n)=>story(s,n,i));if(!starter)blocks.push(...practice(i.lab));
+ daily.replaceChildren(...blocks);view=i.date;
+ document.querySelectorAll('.original').forEach(a=>a.hidden=!starter);
+ el('autoLinks').hidden=starter;
+ el('edition').textContent='FIELD NOTES　/　'+String(i.number).padStart(3,'0');
+ el('stamp').textContent=i.date+'　·　悉尼早刊　·　约 '+(starter?9:6)+' 分钟';
+ document.title='IWANTN · '+titleOf(i)+' · '+i.stories[0].headline;
+ if(starter){hero.replaceChildren(...original.cloneNode(true).childNodes)}
+ else{
+   const cover=make('div'),lead=i.stories[0];cover.append(make('div','AI INFRASTRUCTURE　/　'+lead.topic,'k'),make('h1',lead.headline),make('p','今天的现场练习　'+i.lab.title));
+   for(const [title,id] of [['开始阅读 ↓','#daily'],['直接做练习 ↘','#exercise']]){const a=make('a',title,id==='#daily'?'':'alt');a.href=id;cover.append(a)}
+   const desk=make('div','','lab coverLab');desk.append(make('small','FIELD LAB　/　模拟终端'),make('pre','$ '+i.lab.cmd+'\n\n'+i.lab.samples[i.lab.first]),make('small','先找一条能支持判断的证据。'));
+   hero.replaceChildren(cover,desk);
+ }
+ refresh()
+}
+function refresh(){
+ const end=document.documentElement.scrollHeight-innerHeight;
+ el('meter').style.width=(end>0?Math.min(100,100*scrollY/end):0)+'%';
+ const links=[...document.querySelectorAll('aside a')].filter(a=>a.getClientRects().length);
+ let index=0;links.forEach((a,i)=>{if(document.querySelector(a.hash)?.getBoundingClientRect().top<150)index=i});
+ if(scrollY>=end-3)index=links.length-1;links.forEach((a,i)=>a.classList.toggle('active',i===index))
+}
+async function update(manual=false){
+ const id=++sequence;
+ let offline=false;
+ if(!selected){
+   try{const feed=await get('feed.json');if(id!==sequence)return;if(!Array.isArray(feed.recent)||!feed.recent.every(valid))throw Error('format');include(feed);save('daily.feed',feed)}
+   catch{offline=true}
+ }
+ if(id!==sequence)return;
+ menu();
+ latest=[...all.keys()].filter(d=>d<=cutoff()).sort().pop()||start;
+ const d=selected||latest;
+ try{
+   const item=all.get(d)||await get('editions/'+d+'.json');
+   if(id!==sequence)return;
+   if(item.date!==d||d>cutoff()||!valid(item))throw Error('date');
+   if(view!==d||manual)draw(item);
+   all.set(d,item);
+   status.textContent=selected?'正在阅读往期':offline?'暂时无法连接，保留已加载内容':d<cutoff()?'新一期尚未就绪，保留上期':'已更新 · 每天 08:00 悉尼时间';
+   if(manual)window.scrollTo(0,0)
+ }catch{status.textContent='本期暂时无法读取，已保留原内容';selected='';dates.value=''}
+}
+dates.onchange=()=>{if(dates.value==='001'){location.hash='001';return}selected=dates.value;update(true)};
+el('refresh').onclick=()=>{selected='';update(true)};
+try{include(read('daily.feed',{}))}catch{}
+menu();draw(all.get([...all.keys()].filter(x=>x<=cutoff()).sort().pop())||seed);
+update();
+let last=cutoff();
+function tick(){if(document.hidden||selected)return;const now=cutoff();if(now!==last||view<now){last=now;update()}}
+setInterval(tick,60000);document.addEventListener('visibilitychange',tick);
+addEventListener('scroll',refresh,{passive:true});addEventListener('resize',refresh);document.addEventListener('toggle',refresh,true);
+})();
+
+</script></body></html>
