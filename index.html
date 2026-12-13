@@ -120,7 +120,21 @@ document.querySelectorAll('a[href^="https:"]').forEach(a=>{a.target='_blank';a.r
 const el=id=>document.getElementById(id);
 const legacy=()=>['#sop','#skills','#001'].includes(location.hash);
 const classic=legacy();
-addEventListener('hashchange',()=>{if(classic!==legacy())location.reload()});
+function switchView(hash){
+ const route=new URL(location.href);
+ route.searchParams.set('reader',classic?'daily':'classic');
+ route.hash=hash;
+ if(route.search===location.search)route.searchParams.delete('reader');
+ location.assign(route.href)
+}
+addEventListener('hashchange',()=>{if(classic!==legacy())switchView(location.hash)});
+document.addEventListener('click',event=>{
+ const link=event.target.closest('a[href^="#"]');
+ if(!link||event.button||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return;
+ if(classic!==['#sop','#skills','#001'].includes(link.hash)){
+  event.preventDefault();switchView(link.hash)
+ }
+},true);
 if(classic){
  document.querySelector('style').remove();
  document.body.replaceChildren();
@@ -233,13 +247,13 @@ async function update(manual=false){
    const item=all.get(d)||await get('editions/'+d+'.json');
    if(id!==sequence)return;
    if(item.date!==d||d>cutoff()||!valid(item))throw Error('date');
-   if(view!==d||manual)draw(item);
+   if(view!==d||manual||(!offline&&view===start&&item.stories[0].headline!==seed.stories[0].headline))draw(item);
    all.set(d,item);
    status.textContent=selected?'正在阅读往期':offline?'暂时无法连接，保留已加载内容':d<cutoff()?'新一期尚未就绪，保留上期':'已更新 · 每天 08:00 悉尼时间';
    if(manual)window.scrollTo(0,0)
  }catch{status.textContent='本期暂时无法读取，已保留原内容';selected='';dates.value=''}
 }
-dates.onchange=()=>{if(dates.value==='001'){location.hash='001';return}selected=dates.value;update(true)};
+dates.onchange=()=>{if(dates.value==='001'){switchView('#001');return}selected=dates.value;update(true)};
 el('refresh').onclick=()=>{selected='';update(true)};
 try{include(read('daily.feed',{}))}catch{}
 menu();draw(all.get([...all.keys()].filter(x=>x<=cutoff()).sort().pop())||seed);
