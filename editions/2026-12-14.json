@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-14",
+  "number": 3,
+  "stories": [
+    {
+      "source": "Phoronix",
+      "title": "AMD's FastFlowLM 1.0.16 Brings OGA-HIPEP To Linux For GPU Acceleration",
+      "date": "2026-12-13",
+      "topic": "Linux 与工具",
+      "url": "https://www.phoronix.com/news/AMD-FastFlowLM-1.0.16",
+      "headline": "AMD推FastFlowLM 1.0.16支持Linux运行LLMs",
+      "summary": "AMD发布FastFlowLM 1.0.16版本，将其集成至ROCm生态，使Ryzen AI NPU在Linux上可运行大语言模型。",
+      "explain": "OGA-HIPEP是AMD为Ryzen AI NPU设计的硬件加速技术，用于提升大语言模型推理效率。",
+      "onsite": "可以核对FastFlowLM 1.0.16是否明确标注支持Ryzen AI NPU与ROCm的集成。",
+      "question": "FastFlowLM 1.0.16中OGA-HIPEP的具体功能边界在规格表中是否有详细说明？"
+    },
+    {
+      "source": "Cloudflare",
+      "title": "Open-sourcing Infire: Lessons from building an inference engine in Rust",
+      "date": "2026-12-12",
+      "topic": "AI 集群",
+      "url": "https://blog.cloudflare.com/open-sourcing-infire/",
+      "headline": "Cloudflare开源推理引擎Infire",
+      "summary": "Cloudflare构建了名为Infire的推理引擎，并将其开源，以分享在Rust语言中优化GPU推理效率的经验。",
+      "explain": "Inference engine（推理引擎）是运行AI模型生成回答的核心组件，负责加载模型、处理请求和生成输出。",
+      "onsite": "可以核对Infire是否支持最新的AI模型架构，以确认其技术前瞻性。",
+      "question": "Infire在支持大模型方面具体有哪些计划或进展？"
+    }
+  ],
+  "lab": {
+    "title": "Ubuntu 装好后，IP 落在哪张网卡？",
+    "task": "交付表要求主机管理地址为 192.0.2.25/24，接口为 eno1。先看地址所在的那一行。",
+    "why": "接口名由系统识别，线缆标签由人维护。把 IP、接口名和物理口一一对照，才能看出接线和配置是否一致。",
+    "cmd": "ip -br -4 addr show",
+    "ref": "https://man7.org/linux/man-pages/man8/ip-address.8.html",
+    "video": "https://www.learnlinux.tv/how-to-use-the-ip-command-in-linux-a-beginners-guide/",
+    "choices": [
+      "地址在预期接口上",
+      "地址在另一张网卡上"
+    ],
+    "samples": [
+      "eno1  UP  192.0.2.25/24\neno2  UP  198.51.100.8/24",
+      "eno1  UP  198.51.100.8/24\neno2  UP  192.0.2.25/24"
+    ],
+    "notes": [
+      "eno1 的地址和前缀均符合表格，下一步再核对路由。",
+      "eno2 拿到了目标地址。先复核物理口和 MAC 映射，暂时别交换网线。"
+    ],
+    "english": [
+      "The expected address is on eno1.",
+      "The expected address appears on eno2. Please verify the port mapping."
+    ],
+    "first": 0
+  }
+}
