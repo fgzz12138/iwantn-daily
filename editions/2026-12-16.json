@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-16",
+  "number": 5,
+  "stories": [
+    {
+      "source": "Phoronix",
+      "title": "Raspberry Pi 4 Networking To Support Jumbo Frames In Linux 7.5 For Better Performance",
+      "date": "2026-12-15",
+      "topic": "Linux 与工具",
+      "url": "https://www.phoronix.com/news/Raspberry-Pi-4-Jumbo-Frames",
+      "headline": "Raspberry Pi 4 支持 jumbo frames 提升网络性能",
+      "summary": "Linux 7.5 内核将为 Raspberry Pi 4 的 Broadcom GENET 驱动添加 jumbo frames 支持，以优化网络效率。",
+      "explain": "jumbo frames 是一种允许数据包超过标准大小的网络技术，能减少传输次数，提升带宽利用率。",
+      "onsite": "可以核对 Raspberry Pi 4 官方文档中是否明确列出 Broadcom GENET 驱动对 jumbo frames 的支持计划。",
+      "question": "Linux 7.5 内核中 jumbo frames 的支持是否仅限于 Raspberry Pi 4，还是也适用于其他硬件平台？"
+    },
+    {
+      "source": "Network World",
+      "title": "Cisco and Cloudflare’s exit from Belgium exposes the fragility of DNS dependencies",
+      "date": "2026-12-15",
+      "topic": "网络与布线",
+      "url": "https://www.networkworld.com/article/4260724/cisco-and-cloudflares-exit-from-belgium-exposes-the-fragility-of-dns-dependencies.html",
+      "headline": "思科与云flare退出比利时DNS服务",
+      "summary": "思科和云flare因比利时法院命令停止提供DNS服务，计划于2027年1月退出比利时市场。",
+      "explain": "DNS resolver（DNS解析器）是将网址转换为可访问网络地址的关键组件，类似互联网的‘翻译官’。",
+      "onsite": "可以核对比利时法院是否正式下达了针对DNS服务的版权执法命令，以确认服务退出的法律依据。",
+      "question": "比利时法院要求的DNS封锁具体技术实现方式是什么？"
+    }
+  ],
+  "lab": {
+    "title": "风扇在转，主机口有链路吗？",
+    "task": "BMC 正常，交换机同事想知道主机网卡的链路状态。看物理口 eno1 的驱动报告。",
+    "why": "ethtool 后面跟接口名即可读取状态。Link detected 只能说明驱动当前是否报告链路，无法单独确认是哪一端的问题。",
+    "cmd": "ethtool eno1",
+    "ref": "https://man7.org/linux/man-pages/man8/ethtool.8.html",
+    "video": "https://www.youtube.com/watch?v=6iHpIrRfbYk",
+    "choices": [
+      "网卡检测到链路",
+      "当前未检测到链路"
+    ],
+    "samples": [
+      "Speed: 10000Mb/s\nDuplex: Full\nLink detected: yes",
+      "Speed: Unknown!\nDuplex: Unknown! (255)\nLink detected: no"
+    ],
+    "notes": [
+      "可以继续核对地址和路由。链路存在并不保证 SSH 可用。",
+      "对照端口标签并请对端确认状态，不能直接认定模块损坏。"
+    ],
+    "english": [
+      "The host reports link at 10 Gb/s.",
+      "The host reports no link. Please check the switch port status."
+    ],
+    "first": 0
+  }
+}
