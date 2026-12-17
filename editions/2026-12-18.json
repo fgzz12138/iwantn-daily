@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-18",
+  "number": 7,
+  "stories": [
+    {
+      "source": "Network World",
+      "title": "Kubernetes 1.38 advances resource optimization and cluster networking",
+      "date": "2026-12-18",
+      "topic": "Linux 与工具",
+      "url": "https://www.networkworld.com/article/4262598/kubernetes-1-38-advances-resource-optimization-and-cluster-networking.html",
+      "headline": "Kubernetes 1.38 推出资源优化与网络改进",
+      "summary": "Kubernetes 项目团队发布了 1.38 版本，增强了资源分配和集群网络功能。",
+      "explain": "nftables 是一种 Linux 网络过滤框架，Kubernetes 1.38 降低了企业采用它的门槛，使其更易集成到集群网络中。",
+      "onsite": "可以核对 Kubernetes 1.38 是否已移除 nftables 采用中的技术障碍，确认其对集群网络隔离的影响。",
+      "question": "Kubernetes 1.38 中提到的 nftables 改进，具体是解决了哪些网络配置中的限制？"
+    },
+    {
+      "source": "ServeTheHome",
+      "title": "Kioxia Brings PCIe 5.0 and QLC to Value Client SSDs with EG8 Series",
+      "date": "2026-12-17",
+      "topic": "服务器与运维",
+      "url": "https://www.servethehome.com/kioxia-brings-pcie-5-0-and-qlc-to-value-client-ssds-with-eg8-series/",
+      "headline": "铠侠推出支持PCIe 5.0的QLC客户端固态硬盘",
+      "summary": "铠侠在2027年推出EG8系列固态硬盘，将PCIe 5.0和QLC闪存引入其入门级产品线。",
+      "explain": "QLC指每单元存储4个位的数据，相比TLC存储效率更低，但成本更便宜，适合预算有限的设备。",
+      "onsite": "可以核对EG8系列是否明确标注支持PCIe 5.0接口及QLC闪存技术。",
+      "question": "EG8系列的QLC闪存与BG8系列的TLC闪存，在写入寿命上具体差多少？"
+    }
+  ],
+  "lab": {
+    "title": "交换机端口和网卡名称怎么对上？",
+    "task": "交付表里 eno1 的 MAC 最后两位是 25。这里只看独立物理口当前使用的地址。",
+    "why": "link/ether 后面是当前链路层地址。绑定、虚拟化或改写地址都可能影响对应关系，要结合资产表和对端记录。",
+    "cmd": "ip link show dev eno1",
+    "ref": "https://man7.org/linux/man-pages/man8/ip-link.8.html",
+    "video": "https://www.learnlinux.tv/how-to-use-the-ip-command-in-linux-a-beginners-guide/",
+    "choices": [
+      "当前 MAC 与表格一致",
+      "当前 MAC 需要重新核对"
+    ],
+    "samples": [
+      "2: eno1: <UP,LOWER_UP> mtu 1500\n   link/ether 02:00:00:00:00:25",
+      "2: eno1: <UP,LOWER_UP> mtu 1500\n   link/ether 02:00:00:00:00:52"
+    ],
+    "notes": [
+      "末尾 25 符合示例。如果要确认实际设备，请对照完整地址。",
+      "52 与表格不符，先查资产记录和接口映射。"
+    ],
+    "english": [
+      "The current MAC suffix matches the port sheet.",
+      "The MAC suffix differs from the port sheet. Please verify the mapping."
+    ],
+    "first": 0
+  }
+}
