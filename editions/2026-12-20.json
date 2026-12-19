@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-20",
+  "number": 9,
+  "stories": [
+    {
+      "source": "Phoronix",
+      "title": "Linux Mint 27 Released, Based On Ubuntu 26.04 LTS + Good Wayland Support",
+      "date": "2026-12-18",
+      "topic": "Linux 与工具",
+      "url": "https://www.phoronix.com/news/Linux-Mint-27-Released",
+      "headline": "Linux Mint 27 基于 Ubuntu 26.04 LTS 发布",
+      "summary": "Linux Mint 项目发布了第 27 版，采用 Ubuntu 26.04 LTS 作为软件包基础，并计划持续支持至 2031 年。",
+      "explain": "LTS 指的是长期支持版本，这类系统会获得更长时间的更新和安全补丁，适合需要稳定性的用户。",
+      "onsite": "可以核对 Linux Mint 27 官方网站是否明确列出其基于 Ubuntu 26.04 LTS 的具体版本信息。",
+      "question": "Linux Mint 27 的长期支持周期是否在发布时已明确说明至 2031 年？"
+    },
+    {
+      "source": "NVIDIA Developer",
+      "title": "Run Any Inference Engine in Its Own Container with a More Modular Dynamo",
+      "date": "2026-12-19",
+      "topic": "AI 集群",
+      "url": "https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo/",
+      "headline": "NVIDIA 推出 Dynamo 1.8.0 新侧边容器部署模式",
+      "summary": "NVIDIA 通过 Dynamo 1.8.0 新增侧边容器功能，使推理引擎可独立运行在容器中，提升部署灵活性。",
+      "explain": "Sidecar 指的是一个附加在主应用容器旁的容器，它负责扩展主应用的功能，比如转发请求或处理数据。",
+      "onsite": "可以核对部署架构图中是否明确标注了侧边容器与主容器并存的结构，以确认其运行逻辑。",
+      "question": "侧边容器中的 Rust 组件如何确保与不同版本的推理引擎图像兼容？"
+    }
+  ],
+  "lab": {
+    "title": "同网段的邻居找到了吗？",
+    "task": "本机尝试联系直连网关后，查看 IPv4 邻居表，判断地址解析是否成功。",
+    "why": "邻居表记录同一链路上 IP 和链路层地址的关系。FAILED 表示这次解析失败，不能凭此判断网关已经关机。",
+    "cmd": "ip neigh show dev eno1",
+    "ref": "https://man7.org/linux/man-pages/man8/ip-neighbour.8.html",
+    "video": "https://www.learnlinux.tv/how-to-use-the-ip-command-in-linux-a-beginners-guide/",
+    "choices": [
+      "近期确认过邻居可达",
+      "这次地址解析失败"
+    ],
+    "samples": [
+      "192.0.2.1 lladdr 02:00:00:00:00:01 REACHABLE",
+      "192.0.2.1 FAILED"
+    ],
+    "notes": [
+      "能看到链路层地址和 REACHABLE。外部网络仍需另外验证。",
+      "先请网络同事核对 VLAN、网关地址和对应的交换机端口。"
+    ],
+    "english": [
+      "The gateway neighbor is marked reachable.",
+      "Neighbor resolution failed for the gateway. Could we verify the VLAN?"
+    ],
+    "first": 0
+  }
+}

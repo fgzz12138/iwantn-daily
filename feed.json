@@ -1,5 +1,6 @@
 {
   "dates": [
+    "2026-12-20",
     "2026-12-19",
     "2026-12-18",
     "2026-12-17",
@@ -8,6 +9,61 @@
     "2026-12-13"
   ],
   "recent": [
+    {
+      "date": "2026-12-20",
+      "number": 9,
+      "stories": [
+        {
+          "source": "Phoronix",
+          "title": "Linux Mint 27 Released, Based On Ubuntu 26.04 LTS + Good Wayland Support",
+          "date": "2026-12-18",
+          "topic": "Linux 与工具",
+          "url": "https://www.phoronix.com/news/Linux-Mint-27-Released",
+          "headline": "Linux Mint 27 基于 Ubuntu 26.04 LTS 发布",
+          "summary": "Linux Mint 项目发布了第 27 版，采用 Ubuntu 26.04 LTS 作为软件包基础，并计划持续支持至 2031 年。",
+          "explain": "LTS 指的是长期支持版本，这类系统会获得更长时间的更新和安全补丁，适合需要稳定性的用户。",
+          "onsite": "可以核对 Linux Mint 27 官方网站是否明确列出其基于 Ubuntu 26.04 LTS 的具体版本信息。",
+          "question": "Linux Mint 27 的长期支持周期是否在发布时已明确说明至 2031 年？"
+        },
+        {
+          "source": "NVIDIA Developer",
+          "title": "Run Any Inference Engine in Its Own Container with a More Modular Dynamo",
+          "date": "2026-12-19",
+          "topic": "AI 集群",
+          "url": "https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo/",
+          "headline": "NVIDIA 推出 Dynamo 1.8.0 新侧边容器部署模式",
+          "summary": "NVIDIA 通过 Dynamo 1.8.0 新增侧边容器功能，使推理引擎可独立运行在容器中，提升部署灵活性。",
+          "explain": "Sidecar 指的是一个附加在主应用容器旁的容器，它负责扩展主应用的功能，比如转发请求或处理数据。",
+          "onsite": "可以核对部署架构图中是否明确标注了侧边容器与主容器并存的结构，以确认其运行逻辑。",
+          "question": "侧边容器中的 Rust 组件如何确保与不同版本的推理引擎图像兼容？"
+        }
+      ],
+      "lab": {
+        "title": "同网段的邻居找到了吗？",
+        "task": "本机尝试联系直连网关后，查看 IPv4 邻居表，判断地址解析是否成功。",
+        "why": "邻居表记录同一链路上 IP 和链路层地址的关系。FAILED 表示这次解析失败，不能凭此判断网关已经关机。",
+        "cmd": "ip neigh show dev eno1",
+        "ref": "https://man7.org/linux/man-pages/man8/ip-neighbour.8.html",
+        "video": "https://www.learnlinux.tv/how-to-use-the-ip-command-in-linux-a-beginners-guide/",
+        "choices": [
+          "近期确认过邻居可达",
+          "这次地址解析失败"
+        ],
+        "samples": [
+          "192.0.2.1 lladdr 02:00:00:00:00:01 REACHABLE",
+          "192.0.2.1 FAILED"
+        ],
+        "notes": [
+          "能看到链路层地址和 REACHABLE。外部网络仍需另外验证。",
+          "先请网络同事核对 VLAN、网关地址和对应的交换机端口。"
+        ],
+        "english": [
+          "The gateway neighbor is marked reachable.",
+          "Neighbor resolution failed for the gateway. Could we verify the VLAN?"
+        ],
+        "first": 0
+      }
+    },
     {
       "date": "2026-12-19",
       "number": 8,
@@ -116,61 +172,6 @@
           "The MAC suffix differs from the port sheet. Please verify the mapping."
         ],
         "first": 0
-      }
-    },
-    {
-      "date": "2026-12-17",
-      "number": 6,
-      "stories": [
-        {
-          "source": "Phoronix",
-          "title": "Linux 5.10 LTS To Linux 7.4 Kernel Benchmarks: 24% Geo Mean Improvement At 83% The CPU Power",
-          "date": "2026-12-16",
-          "topic": "Linux 与工具",
-          "url": "https://www.phoronix.com/review/linux-510-linux-74",
-          "headline": "Linux 7.4 内核性能比 5.10 提升 24%",
-          "summary": "Phoronix 对比了从 Linux 5.10 到 7.4 多个内核版本的性能，结果显示平均提升 24%。",
-          "explain": "LTS（Long-Term Support）指长期支持版本，这类内核会持续获得安全更新和错误修复，稳定性强，适合生产环境使用。",
-          "onsite": "可以核对测试中使用的 AMD Ryzen Threadripper PRO 5965WX 处理器型号是否与文中一致，以确认硬件平台的准确性。",
-          "question": "Linux 7.4 Git 版本与 7.3 LTS 版本在性能上是否有明确差异？"
-        },
-        {
-          "source": "Kubernetes",
-          "title": "Kubernetes v1.38: The Lotus of the Heart",
-          "date": "2026-12-16",
-          "topic": "Linux 与工具",
-          "url": "https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/",
-          "headline": "Kubernetes 1.38 推出新 logo 和功能",
-          "summary": "Kubernetes 团队发布了 v1.38 版本，新增 12 项稳定功能、28 项 beta 功能和 29 项 alpha 功能。",
-          "explain": "Kolam 是印度南部一种在门口绘制的几何图案，象征循环与连续，Kubernetes 新 logo 受此启发，体现社区持续迭代的特性。",
-          "onsite": "可以核对 v1.38 版本中稳定功能列表，确认是否包含 12 项新加入的稳定特性。",
-          "question": "这些新加入的稳定功能中，哪些是直接用于集群管理的？"
-        }
-      ],
-      "lab": {
-        "title": "有 IP 和网关，SSH 在监听吗？",
-        "task": "假设团队指定了 TCP 22，服务器有 192.0.2.25 这个 IPv4。查看本机监听地址。",
-        "why": "ss 显示套接字。-l 只列监听项，-n 保持数字端口，-t 选择 TCP，-4 限定 IPv4。未列出进程名时无法判断具体程序。",
-        "cmd": "ss -4lnt",
-        "ref": "https://man7.org/linux/man-pages/man8/ss.8.html",
-        "video": "https://www.learnlinux.tv/how-to-use-the-ip-command-in-linux-a-beginners-guide/",
-        "choices": [
-          "所有本机 IPv4 地址都在监听这个端口",
-          "这个监听项只接收回环地址的连接"
-        ],
-        "samples": [
-          "LISTEN  0  128  0.0.0.0:22  0.0.0.0:*",
-          "LISTEN  0  128  127.0.0.1:22  0.0.0.0:*"
-        ],
-        "notes": [
-          "0.0.0.0 是通配绑定。还需要核对防火墙和路径。",
-          "127.0.0.1 只供本机使用。核对服务绑定与其他监听项。"
-        ],
-        "english": [
-          "Port 22 is listening on all local IPv4 addresses.",
-          "The displayed port 22 listener is bound to loopback only."
-        ],
-        "first": 1
       }
     }
   ]
