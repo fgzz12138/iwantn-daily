@@ -1,5 +1,6 @@
 {
   "dates": [
+    "2026-12-21",
     "2026-12-20",
     "2026-12-19",
     "2026-12-18",
@@ -9,6 +10,61 @@
     "2026-12-13"
   ],
   "recent": [
+    {
+      "date": "2026-12-21",
+      "number": 10,
+      "stories": [
+        {
+          "source": "Phoronix",
+          "title": "Linux 7.5 To Drop Its BIOS Memory Corruption Checker - It's Been Broken 5+ Years",
+          "date": "2026-12-20",
+          "topic": "Linux 与工具",
+          "url": "https://www.phoronix.com/news/Linux-Dropping-BIOS-Mem-Check",
+          "headline": "Linux 7.5将移除已失效的BIOS内存检测功能",
+          "summary": "Linux 7.5内核计划移除内置的BIOS内存损坏检测功能，该功能自2021年起已失效且长期未被修复。",
+          "explain": "BIOS内存检测是指系统启动时检查内存是否损坏的机制，早期用于发现硬件问题，但如今因技术落后而不再实用。",
+          "onsite": "可以核对Linux 7.5内核发布说明中是否明确提到移除BIOS内存检测功能的条款",
+          "question": "该功能在2021年失效后，是否有官方技术文档记录其停止维护的具体原因？"
+        },
+        {
+          "source": "The Next Platform",
+          "title": "NetApp Builds Out Lustre Storage As AI, HPC Workload Demands Grow",
+          "date": "2026-12-19",
+          "topic": "AI 集群",
+          "url": "https://www.nextplatform.com/store/2026/12/18/netapp-builds-out-lustre-storage-as-ai-hpc-workload-demands-grow/5317752",
+          "headline": "净APP扩展Lustre存储以应对AI和HPC需求",
+          "summary": "NetApp扩大Lustre存储部署，以满足AI和高性能计算工作负载增长的需求。",
+          "explain": "Lustre是一种高性能文件系统，能高效管理大量数据，让GPU等加速器快速获取所需数据，避免硬件空转。",
+          "onsite": "可以核对Lustre在Top 500超级计算机中占比是否约为60%。",
+          "question": "Lustre 2.18和2.19版本的具体发布时间是否已明确？"
+        }
+      ],
+      "lab": {
+        "title": "带内正常，为什么域名打不开？",
+        "task": "假设主机使用 systemd-resolved。查看 eno1 当前的 DNS 设置，规划指定服务器为 192.0.2.53。",
+        "why": "DNS 把名字解析成地址。resolvectl status 展示设置，这条命令不会验证一次真实的域名查询。",
+        "cmd": "resolvectl status eno1",
+        "ref": "https://www.freedesktop.org/software/systemd/man/latest/resolvectl.html",
+        "video": "https://www.learnlinux.tv/how-to-use-the-ip-command-in-linux-a-beginners-guide/",
+        "choices": [
+          "当前 DNS 符合规划",
+          "当前选中的 DNS 与规划不同"
+        ],
+        "samples": [
+          "Link 2 (eno1)\nCurrent DNS Server: 192.0.2.53",
+          "Link 2 (eno1)\nCurrent DNS Server: 198.51.100.53"
+        ],
+        "notes": [
+          "数值匹配，仍要区分域名、解析结果和服务本身。",
+          "先核对是否有其他链路或自动配置提供了不同的 DNS。"
+        ],
+        "english": [
+          "The current per-link DNS server matches the plan.",
+          "The selected DNS server differs from the documented address."
+        ],
+        "first": 1
+      }
+    },
     {
       "date": "2026-12-20",
       "number": 9,
@@ -117,61 +173,6 @@
           "The host MTU is 1500, while the plan says 9000."
         ],
         "first": 1
-      }
-    },
-    {
-      "date": "2026-12-18",
-      "number": 7,
-      "stories": [
-        {
-          "source": "Network World",
-          "title": "Kubernetes 1.38 advances resource optimization and cluster networking",
-          "date": "2026-12-18",
-          "topic": "Linux 与工具",
-          "url": "https://www.networkworld.com/article/4262598/kubernetes-1-38-advances-resource-optimization-and-cluster-networking.html",
-          "headline": "Kubernetes 1.38 推出资源优化与网络改进",
-          "summary": "Kubernetes 项目团队发布了 1.38 版本，增强了资源分配和集群网络功能。",
-          "explain": "nftables 是一种 Linux 网络过滤框架，Kubernetes 1.38 降低了企业采用它的门槛，使其更易集成到集群网络中。",
-          "onsite": "可以核对 Kubernetes 1.38 是否已移除 nftables 采用中的技术障碍，确认其对集群网络隔离的影响。",
-          "question": "Kubernetes 1.38 中提到的 nftables 改进，具体是解决了哪些网络配置中的限制？"
-        },
-        {
-          "source": "ServeTheHome",
-          "title": "Kioxia Brings PCIe 5.0 and QLC to Value Client SSDs with EG8 Series",
-          "date": "2026-12-17",
-          "topic": "服务器与运维",
-          "url": "https://www.servethehome.com/kioxia-brings-pcie-5-0-and-qlc-to-value-client-ssds-with-eg8-series/",
-          "headline": "铠侠推出支持PCIe 5.0的QLC客户端固态硬盘",
-          "summary": "铠侠在2027年推出EG8系列固态硬盘，将PCIe 5.0和QLC闪存引入其入门级产品线。",
-          "explain": "QLC指每单元存储4个位的数据，相比TLC存储效率更低，但成本更便宜，适合预算有限的设备。",
-          "onsite": "可以核对EG8系列是否明确标注支持PCIe 5.0接口及QLC闪存技术。",
-          "question": "EG8系列的QLC闪存与BG8系列的TLC闪存，在写入寿命上具体差多少？"
-        }
-      ],
-      "lab": {
-        "title": "交换机端口和网卡名称怎么对上？",
-        "task": "交付表里 eno1 的 MAC 最后两位是 25。这里只看独立物理口当前使用的地址。",
-        "why": "link/ether 后面是当前链路层地址。绑定、虚拟化或改写地址都可能影响对应关系，要结合资产表和对端记录。",
-        "cmd": "ip link show dev eno1",
-        "ref": "https://man7.org/linux/man-pages/man8/ip-link.8.html",
-        "video": "https://www.learnlinux.tv/how-to-use-the-ip-command-in-linux-a-beginners-guide/",
-        "choices": [
-          "当前 MAC 与表格一致",
-          "当前 MAC 需要重新核对"
-        ],
-        "samples": [
-          "2: eno1: <UP,LOWER_UP> mtu 1500\n   link/ether 02:00:00:00:00:25",
-          "2: eno1: <UP,LOWER_UP> mtu 1500\n   link/ether 02:00:00:00:00:52"
-        ],
-        "notes": [
-          "末尾 25 符合示例。如果要确认实际设备，请对照完整地址。",
-          "52 与表格不符，先查资产记录和接口映射。"
-        ],
-        "english": [
-          "The current MAC suffix matches the port sheet.",
-          "The MAC suffix differs from the port sheet. Please verify the mapping."
-        ],
-        "first": 0
       }
     }
   ]
