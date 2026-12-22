@@ -1,5 +1,6 @@
 {
   "dates": [
+    "2026-12-22",
     "2026-12-21",
     "2026-12-20",
     "2026-12-19",
@@ -10,6 +11,61 @@
     "2026-12-13"
   ],
   "recent": [
+    {
+      "date": "2026-12-22",
+      "number": 11,
+      "stories": [
+        {
+          "source": "Phoronix",
+          "title": "Benchmarking The AI+Rust Created NVDRIVER Against Nouveau vs. NVIDIA R620 Linux GPU Drivers",
+          "date": "2026-12-22",
+          "topic": "Linux 与工具",
+          "url": "https://www.phoronix.com/review/nvdriver-benchmarks",
+          "headline": "AI生成的NVDRIVER驱动首次对比测试",
+          "summary": "Phoronix团队对AI生成的NVDRIVER与Nouveau及官方NVIDIA R620驱动进行了性能对比测试。",
+          "explain": "NVDRIVER是通过AI技术逆向工程生成的开源NVIDIA显卡驱动，它能兼容NVIDIA的OpenGL、Vulkan等用户空间组件，无需修改即可正常使用。",
+          "onsite": "可以核对NVDRIVER是否支持所有NVIDIA专有用户空间工具（如nvidia-smi）的正常运行，以验证其兼容性。",
+          "question": "NVDRIVER在哪些具体GPU架构上已通过测试？"
+        },
+        {
+          "source": "NVIDIA Developer",
+          "title": "Cut Diffusion Model Latency on RTX GPUs with Torch-TensorRT-RTX",
+          "date": "2026-12-18",
+          "topic": "AI 集群",
+          "url": "https://developer.nvidia.com/blog/cut-diffusion-model-latency-on-rtx-gpus-with-torch-tensorrt-rtx/",
+          "headline": "NVIDIA 推出新工具优化 RTX GPU 上扩散模型推理速度",
+          "summary": "NVIDIA 通过 Torch-TensorRT-RTX 工具链，提升 RTX GPU 上扩散模型的推理速度与内存效率。",
+          "explain": "TensorRT RTX 是 NVIDIA 开发的一种深度学习推理优化引擎，能将模型转换为更高效的计算形式，减少延迟并节省显存。",
+          "onsite": "可以核对 FLUX 3 Image Klein 模型在 FP8 精度下使用 Torch-TensorRT-RTX 生成图像的推理速度提升是否达到 3.30 倍。",
+          "question": "Torch-TensorRT-RTX 在 FP8 模型上的性能提升是否与模型规模和参数数量有关？"
+        }
+      ],
+      "lab": {
+        "title": "换过网卡，Linux 看见驱动了吗？",
+        "task": "团队请你从本机的 PCI 列表判断这张网卡是否已有驱动在用。",
+        "why": "lspci 列出 PCI 设备。-k 显示实际使用的内核驱动和可用模块。设备可见、驱动绑定与线缆有链路是三个不同问题。",
+        "cmd": "lspci -k",
+        "ref": "https://man7.org/linux/man-pages/man8/lspci.8.html",
+        "video": "https://www.youtube.com/watch?v=6iHpIrRfbYk",
+        "choices": [
+          "节选显示了正在使用的驱动",
+          "节选只列出了候选模块"
+        ],
+        "samples": [
+          "Ethernet controller: Intel Corporation X710\n  Kernel driver in use: i40e\n  Kernel modules: i40e",
+          "Ethernet controller: Intel Corporation X710\n  Kernel modules: i40e"
+        ],
+        "notes": [
+          "in use 表示设备已绑定该驱动。下一步再看网口是否出现。",
+          "仅有 modules 不能证明已经绑定，先看完整输出。"
+        ],
+        "english": [
+          "The adapter is using the i40e driver.",
+          "The excerpt lists a module but does not confirm the active driver."
+        ],
+        "first": 0
+      }
+    },
     {
       "date": "2026-12-21",
       "number": 10,
@@ -118,61 +174,6 @@
           "Neighbor resolution failed for the gateway. Could we verify the VLAN?"
         ],
         "first": 0
-      }
-    },
-    {
-      "date": "2026-12-19",
-      "number": 8,
-      "stories": [
-        {
-          "source": "Phoronix",
-          "title": "Snapdragon X2 Linux Seeing Significant Performance Gains With Upcoming Kernel Patches",
-          "date": "2026-12-19",
-          "topic": "Linux 与工具",
-          "url": "https://www.phoronix.com/review/snapdragon-x2-linux-next",
-          "headline": "骁龙X2在2027年将因内核补丁提升性能",
-          "summary": "Phoronix团队在测试中发现，骁龙X2 Elite Extreme在Linux 7.3内核下表现尚可，但未来2027年待合并的内核补丁将显著提升其性能竞争力。",
-          "explain": "Linux-Next是Linux内核开发的前沿分支，用于测试新功能和补丁，尚未正式发布，但可能成为后续稳定版本的基础。",
-          "onsite": "可以核对2027年发布的Linux内核版本中是否包含针对骁龙X2的性能优化补丁，以确认其实际影响范围。",
-          "question": "这些待合并的内核补丁具体针对骁龙X2的哪些性能瓶颈？"
-        },
-        {
-          "source": "Ubuntu",
-          "title": "Introducing Ubuntu images optimized for Google Cloud Accelerator-optimized machine family, powered by NVIDIA GPUs",
-          "date": "2026-12-17",
-          "topic": "AI 集群",
-          "url": "https://ubuntu.com//blog/introducing-ubuntu-images-optimized-for-google-cloud-accelerator-optimized-machine-family-powered-by-nvidia-gpus",
-          "headline": "Ubuntu发布专为Google云GPU优化的新镜像",
-          "summary": "Canonical与Google Cloud合作，推出专为Google云加速器机型优化的Ubuntu镜像，支持NVIDIA GPU加速。",
-          "explain": "Accelerator-optimized VMs指经过深度调优的虚拟机，专为高效运行AI任务而设计，能显著提升计算速度和响应效率。",
-          "onsite": "可以核对镜像文档中是否明确标注支持NVIDIA Blackwell架构及GB200 NVL72配置。",
-          "question": "这些优化镜像是否支持所有NVIDIA Blackwell型号，还是仅限特定配置？"
-        }
-      ],
-      "lab": {
-        "title": "两端都写了 Jumbo Frame 吗？",
-        "task": "存储网的接口规划要求 MTU 9000。这次先检查主机端 eno2 的设置。",
-        "why": "MTU 表示接口可承载的最大传输单元。端点数值一致也不能证明整条路径都支持相同大小。",
-        "cmd": "ip link show dev eno2",
-        "ref": "https://man7.org/linux/man-pages/man8/ip-link.8.html",
-        "video": "https://www.learnlinux.tv/how-to-use-the-ip-command-in-linux-a-beginners-guide/",
-        "choices": [
-          "主机端符合 9000 的规划",
-          "主机端与规划不符"
-        ],
-        "samples": [
-          "3: eno2: <UP,LOWER_UP> mtu 9000 state UP",
-          "3: eno2: <UP,LOWER_UP> mtu 1500 state UP"
-        ],
-        "notes": [
-          "本机设为 9000。下一步要和团队核对中间设备及对端。",
-          "1500 小于 9000。先确认目标接口和规划版本，不要直接改生产配置。"
-        ],
-        "english": [
-          "The host MTU matches 9000. End-to-end support is unverified.",
-          "The host MTU is 1500, while the plan says 9000."
-        ],
-        "first": 1
       }
     }
   ]

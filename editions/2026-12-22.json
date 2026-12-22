@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-22",
+  "number": 11,
+  "stories": [
+    {
+      "source": "Phoronix",
+      "title": "Benchmarking The AI+Rust Created NVDRIVER Against Nouveau vs. NVIDIA R620 Linux GPU Drivers",
+      "date": "2026-12-22",
+      "topic": "Linux 与工具",
+      "url": "https://www.phoronix.com/review/nvdriver-benchmarks",
+      "headline": "AI生成的NVDRIVER驱动首次对比测试",
+      "summary": "Phoronix团队对AI生成的NVDRIVER与Nouveau及官方NVIDIA R620驱动进行了性能对比测试。",
+      "explain": "NVDRIVER是通过AI技术逆向工程生成的开源NVIDIA显卡驱动，它能兼容NVIDIA的OpenGL、Vulkan等用户空间组件，无需修改即可正常使用。",
+      "onsite": "可以核对NVDRIVER是否支持所有NVIDIA专有用户空间工具（如nvidia-smi）的正常运行，以验证其兼容性。",
+      "question": "NVDRIVER在哪些具体GPU架构上已通过测试？"
+    },
+    {
+      "source": "NVIDIA Developer",
+      "title": "Cut Diffusion Model Latency on RTX GPUs with Torch-TensorRT-RTX",
+      "date": "2026-12-18",
+      "topic": "AI 集群",
+      "url": "https://developer.nvidia.com/blog/cut-diffusion-model-latency-on-rtx-gpus-with-torch-tensorrt-rtx/",
+      "headline": "NVIDIA 推出新工具优化 RTX GPU 上扩散模型推理速度",
+      "summary": "NVIDIA 通过 Torch-TensorRT-RTX 工具链，提升 RTX GPU 上扩散模型的推理速度与内存效率。",
+      "explain": "TensorRT RTX 是 NVIDIA 开发的一种深度学习推理优化引擎，能将模型转换为更高效的计算形式，减少延迟并节省显存。",
+      "onsite": "可以核对 FLUX 3 Image Klein 模型在 FP8 精度下使用 Torch-TensorRT-RTX 生成图像的推理速度提升是否达到 3.30 倍。",
+      "question": "Torch-TensorRT-RTX 在 FP8 模型上的性能提升是否与模型规模和参数数量有关？"
+    }
+  ],
+  "lab": {
+    "title": "换过网卡，Linux 看见驱动了吗？",
+    "task": "团队请你从本机的 PCI 列表判断这张网卡是否已有驱动在用。",
+    "why": "lspci 列出 PCI 设备。-k 显示实际使用的内核驱动和可用模块。设备可见、驱动绑定与线缆有链路是三个不同问题。",
+    "cmd": "lspci -k",
+    "ref": "https://man7.org/linux/man-pages/man8/lspci.8.html",
+    "video": "https://www.youtube.com/watch?v=6iHpIrRfbYk",
+    "choices": [
+      "节选显示了正在使用的驱动",
+      "节选只列出了候选模块"
+    ],
+    "samples": [
+      "Ethernet controller: Intel Corporation X710\n  Kernel driver in use: i40e\n  Kernel modules: i40e",
+      "Ethernet controller: Intel Corporation X710\n  Kernel modules: i40e"
+    ],
+    "notes": [
+      "in use 表示设备已绑定该驱动。下一步再看网口是否出现。",
+      "仅有 modules 不能证明已经绑定，先看完整输出。"
+    ],
+    "english": [
+      "The adapter is using the i40e driver.",
+      "The excerpt lists a module but does not confirm the active driver."
+    ],
+    "first": 0
+  }
+}
