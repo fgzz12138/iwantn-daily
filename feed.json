@@ -1,5 +1,6 @@
 {
   "dates": [
+    "2026-12-23",
     "2026-12-22",
     "2026-12-21",
     "2026-12-20",
@@ -11,6 +12,61 @@
     "2026-12-13"
   ],
   "recent": [
+    {
+      "date": "2026-12-23",
+      "number": 12,
+      "stories": [
+        {
+          "source": "The Next Platform",
+          "title": "Memory-Centric Design Helps AI Datacenters Work Smarter, Not Harder",
+          "date": "2026-12-23",
+          "topic": "服务器与运维",
+          "url": "https://www.nextplatform.com/store/2026/12/22/partner-content-memory-centric-design-helps-ai-data-centers-work-smarter-not-harder/5317257",
+          "headline": "AI数据中心转向内存为中心设计",
+          "summary": "AI数据中心设计正从以计算为中心转向以内存为中心，强调数据传输效率。",
+          "explain": "Memory wall（内存墙）指GPU因无法及时获取数据而效率下降的现象，类似数据供应不足导致生产停滞。",
+          "onsite": "可以核对当前AI服务器的内存带宽与GPU数据访问延迟是否匹配，以验证是否存在内存墙风险。",
+          "question": "规格表中内存带宽与GPU计算频率的比值是否能反映数据传输瓶颈？"
+        },
+        {
+          "source": "Network World",
+          "title": "Linux 7.4 boosts TCP performance and advances network hardware offload",
+          "date": "2026-12-22",
+          "topic": "Linux 与工具",
+          "url": "https://www.networkworld.com/article/4262743/linux-7-4-boosts-tcp-performance-and-advances-network-hardware-offload.html",
+          "headline": "Linux 7.4 增强 TCP 性能并推进网络硬件卸载",
+          "summary": "Linux 内核 7.4 版本新增了对 TCP 大批量数据处理的支持，提升了网络设备的性能表现。",
+          "explain": "BIG TCP 是指 Linux 内核中一种允许一次处理更大 TCP 数据块的技术，减少 CPU 负载，提高网络传输效率。",
+          "onsite": "可以核对 Linux 7.4 版本中是否明确支持 BIG TCP 功能及其在不同网卡设备上的协商机制。",
+          "question": "BIG TCP 功能是否支持在不同网卡设备间共存？"
+        }
+      ],
+      "lab": {
+        "title": "GPU 有几张，先数哪一层？",
+        "task": "假设交付单要求 8 张 GPU。团队让你核对当前驱动能列出多少块物理 GPU。",
+        "why": "nvidia-smi -L 列出 GPU。这里使用普通物理机的模拟节选，只统计以 GPU 开头的行，MIG 实例不能当成额外的物理卡。",
+        "cmd": "nvidia-smi -L",
+        "ref": "https://docs.nvidia.com/deploy/nvidia-smi/index.html",
+        "video": "https://www.youtube.com/watch?v=yFSDB1BatrQ",
+        "choices": [
+          "可见数量符合交付单",
+          "驱动可见数量少于交付单"
+        ],
+        "samples": [
+          "GPU 0: NVIDIA B300\nGPU 1: NVIDIA B300\nGPU 2: NVIDIA B300\nGPU 3: NVIDIA B300\nGPU 4: NVIDIA B300\nGPU 5: NVIDIA B300\nGPU 6: NVIDIA B300\nGPU 7: NVIDIA B300",
+          "GPU 0: NVIDIA B300\nGPU 1: NVIDIA B300\nGPU 2: NVIDIA B300\nGPU 3: NVIDIA B300\nGPU 4: NVIDIA B300\nGPU 5: NVIDIA B300\nGPU 6: NVIDIA B300"
+        ],
+        "notes": [
+          "编号从 0 到 7，总共 8 张。数量一致仍不能证明每张卡都健康。",
+          "编号从 0 到 6，共 7 张。先确认运行环境，再与硬件清单和驱动记录交叉核对。"
+        ],
+        "english": [
+          "The driver lists all eight expected GPUs.",
+          "The driver lists seven GPUs. The inventory expects eight."
+        ],
+        "first": 1
+      }
+    },
     {
       "date": "2026-12-22",
       "number": 11,
@@ -119,61 +175,6 @@
           "The selected DNS server differs from the documented address."
         ],
         "first": 1
-      }
-    },
-    {
-      "date": "2026-12-20",
-      "number": 9,
-      "stories": [
-        {
-          "source": "Phoronix",
-          "title": "Linux Mint 27 Released, Based On Ubuntu 26.04 LTS + Good Wayland Support",
-          "date": "2026-12-18",
-          "topic": "Linux 与工具",
-          "url": "https://www.phoronix.com/news/Linux-Mint-27-Released",
-          "headline": "Linux Mint 27 基于 Ubuntu 26.04 LTS 发布",
-          "summary": "Linux Mint 项目发布了第 27 版，采用 Ubuntu 26.04 LTS 作为软件包基础，并计划持续支持至 2031 年。",
-          "explain": "LTS 指的是长期支持版本，这类系统会获得更长时间的更新和安全补丁，适合需要稳定性的用户。",
-          "onsite": "可以核对 Linux Mint 27 官方网站是否明确列出其基于 Ubuntu 26.04 LTS 的具体版本信息。",
-          "question": "Linux Mint 27 的长期支持周期是否在发布时已明确说明至 2031 年？"
-        },
-        {
-          "source": "NVIDIA Developer",
-          "title": "Run Any Inference Engine in Its Own Container with a More Modular Dynamo",
-          "date": "2026-12-19",
-          "topic": "AI 集群",
-          "url": "https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo/",
-          "headline": "NVIDIA 推出 Dynamo 1.8.0 新侧边容器部署模式",
-          "summary": "NVIDIA 通过 Dynamo 1.8.0 新增侧边容器功能，使推理引擎可独立运行在容器中，提升部署灵活性。",
-          "explain": "Sidecar 指的是一个附加在主应用容器旁的容器，它负责扩展主应用的功能，比如转发请求或处理数据。",
-          "onsite": "可以核对部署架构图中是否明确标注了侧边容器与主容器并存的结构，以确认其运行逻辑。",
-          "question": "侧边容器中的 Rust 组件如何确保与不同版本的推理引擎图像兼容？"
-        }
-      ],
-      "lab": {
-        "title": "同网段的邻居找到了吗？",
-        "task": "本机尝试联系直连网关后，查看 IPv4 邻居表，判断地址解析是否成功。",
-        "why": "邻居表记录同一链路上 IP 和链路层地址的关系。FAILED 表示这次解析失败，不能凭此判断网关已经关机。",
-        "cmd": "ip neigh show dev eno1",
-        "ref": "https://man7.org/linux/man-pages/man8/ip-neighbour.8.html",
-        "video": "https://www.learnlinux.tv/how-to-use-the-ip-command-in-linux-a-beginners-guide/",
-        "choices": [
-          "近期确认过邻居可达",
-          "这次地址解析失败"
-        ],
-        "samples": [
-          "192.0.2.1 lladdr 02:00:00:00:00:01 REACHABLE",
-          "192.0.2.1 FAILED"
-        ],
-        "notes": [
-          "能看到链路层地址和 REACHABLE。外部网络仍需另外验证。",
-          "先请网络同事核对 VLAN、网关地址和对应的交换机端口。"
-        ],
-        "english": [
-          "The gateway neighbor is marked reachable.",
-          "Neighbor resolution failed for the gateway. Could we verify the VLAN?"
-        ],
-        "first": 0
       }
     }
   ]
