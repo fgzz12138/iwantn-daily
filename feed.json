@@ -1,5 +1,6 @@
 {
   "dates": [
+    "2026-12-24",
     "2026-12-23",
     "2026-12-22",
     "2026-12-21",
@@ -12,6 +13,61 @@
     "2026-12-13"
   ],
   "recent": [
+    {
+      "date": "2026-12-24",
+      "number": 13,
+      "stories": [
+        {
+          "source": "Phoronix",
+          "title": "Linux 7.5 Networking Merges Initial Infrastructure For QUIC, More WiFi 8",
+          "date": "2026-12-24",
+          "topic": "Linux 与工具",
+          "url": "https://www.phoronix.com/news/Linux-7.5-Networking",
+          "headline": "Linux 7.5内核整合QUIC与WiFi 8基础支持",
+          "summary": "Linux内核开发团队在7.5版本中合并了QUIC和WiFi 8的初始基础设施支持。",
+          "explain": "QUIC是一种新型网络协议，能提升数据传输速度和稳定性，减少延迟。",
+          "onsite": "可以核对Linux 7.5内核变更日志中是否明确提到QUIC和WiFi 8的基础设施合并。",
+          "question": "这些网络功能是作为独立模块还是集成在现有协议栈中？"
+        },
+        {
+          "source": "Network World",
+          "title": "Your GPUs are rented in one cloud and your data lives in another",
+          "date": "2026-12-21",
+          "topic": "AI 集群",
+          "url": "https://www.networkworld.com/article/4263157/your-gpus-are-rented-in-one-cloud-and-your-data-lives-in-another.html",
+          "headline": "AI算力与数据分居不同云环境",
+          "summary": "企业将GPU算力租用在专用AI云中，但核心数据仍保留在原有安全环境中。",
+          "explain": "cloud：指企业部署服务的网络环境，如公有云或私有云，不同云之间存在安全和管理差异。",
+          "onsite": "可以核对当前AI算力部署是否在专用GPU云中，而原始数据存储是否仍在本地或合规环境内。",
+          "question": "企业当前的GPU租用服务和数据存储是否属于同一云服务商？"
+        }
+      ],
+      "lab": {
+        "title": "Linux 的默认出口指向哪里？",
+        "task": "规划要求默认流量经 192.0.2.1，出口为 eno1。先读主路由表中的默认项。",
+        "why": "default 表示没有更具体匹配时使用的路由。via 指向下一跳网关，dev 指向本机出口。策略路由可能另选路由表。",
+        "cmd": "ip -4 route show default",
+        "ref": "https://man7.org/linux/man-pages/man8/ip-route.8.html",
+        "video": "https://www.learnlinux.tv/how-to-use-the-ip-command-in-linux-a-beginners-guide/",
+        "choices": [
+          "网关与出口都符合规划",
+          "默认项走了其他出口"
+        ],
+        "samples": [
+          "default via 192.0.2.1 dev eno1 metric 100",
+          "default via 198.51.100.1 dev eno2 metric 100"
+        ],
+        "notes": [
+          "主表符合规划。特定目标仍可用路由查询核对。",
+          "网关与接口都不同，先确认团队是否有意分流。"
+        ],
+        "english": [
+          "The main default route matches the plan.",
+          "The main default route points to a different interface."
+        ],
+        "first": 0
+      }
+    },
     {
       "date": "2026-12-23",
       "number": 12,
@@ -120,61 +176,6 @@
           "The excerpt lists a module but does not confirm the active driver."
         ],
         "first": 0
-      }
-    },
-    {
-      "date": "2026-12-21",
-      "number": 10,
-      "stories": [
-        {
-          "source": "Phoronix",
-          "title": "Linux 7.5 To Drop Its BIOS Memory Corruption Checker - It's Been Broken 5+ Years",
-          "date": "2026-12-20",
-          "topic": "Linux 与工具",
-          "url": "https://www.phoronix.com/news/Linux-Dropping-BIOS-Mem-Check",
-          "headline": "Linux 7.5将移除已失效的BIOS内存检测功能",
-          "summary": "Linux 7.5内核计划移除内置的BIOS内存损坏检测功能，该功能自2021年起已失效且长期未被修复。",
-          "explain": "BIOS内存检测是指系统启动时检查内存是否损坏的机制，早期用于发现硬件问题，但如今因技术落后而不再实用。",
-          "onsite": "可以核对Linux 7.5内核发布说明中是否明确提到移除BIOS内存检测功能的条款",
-          "question": "该功能在2021年失效后，是否有官方技术文档记录其停止维护的具体原因？"
-        },
-        {
-          "source": "The Next Platform",
-          "title": "NetApp Builds Out Lustre Storage As AI, HPC Workload Demands Grow",
-          "date": "2026-12-19",
-          "topic": "AI 集群",
-          "url": "https://www.nextplatform.com/store/2026/12/18/netapp-builds-out-lustre-storage-as-ai-hpc-workload-demands-grow/5317752",
-          "headline": "净APP扩展Lustre存储以应对AI和HPC需求",
-          "summary": "NetApp扩大Lustre存储部署，以满足AI和高性能计算工作负载增长的需求。",
-          "explain": "Lustre是一种高性能文件系统，能高效管理大量数据，让GPU等加速器快速获取所需数据，避免硬件空转。",
-          "onsite": "可以核对Lustre在Top 500超级计算机中占比是否约为60%。",
-          "question": "Lustre 2.18和2.19版本的具体发布时间是否已明确？"
-        }
-      ],
-      "lab": {
-        "title": "带内正常，为什么域名打不开？",
-        "task": "假设主机使用 systemd-resolved。查看 eno1 当前的 DNS 设置，规划指定服务器为 192.0.2.53。",
-        "why": "DNS 把名字解析成地址。resolvectl status 展示设置，这条命令不会验证一次真实的域名查询。",
-        "cmd": "resolvectl status eno1",
-        "ref": "https://www.freedesktop.org/software/systemd/man/latest/resolvectl.html",
-        "video": "https://www.learnlinux.tv/how-to-use-the-ip-command-in-linux-a-beginners-guide/",
-        "choices": [
-          "当前 DNS 符合规划",
-          "当前选中的 DNS 与规划不同"
-        ],
-        "samples": [
-          "Link 2 (eno1)\nCurrent DNS Server: 192.0.2.53",
-          "Link 2 (eno1)\nCurrent DNS Server: 198.51.100.53"
-        ],
-        "notes": [
-          "数值匹配，仍要区分域名、解析结果和服务本身。",
-          "先核对是否有其他链路或自动配置提供了不同的 DNS。"
-        ],
-        "english": [
-          "The current per-link DNS server matches the plan.",
-          "The selected DNS server differs from the documented address."
-        ],
-        "first": 1
       }
     }
   ]

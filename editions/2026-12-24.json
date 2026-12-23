@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-24",
+  "number": 13,
+  "stories": [
+    {
+      "source": "Phoronix",
+      "title": "Linux 7.5 Networking Merges Initial Infrastructure For QUIC, More WiFi 8",
+      "date": "2026-12-24",
+      "topic": "Linux 与工具",
+      "url": "https://www.phoronix.com/news/Linux-7.5-Networking",
+      "headline": "Linux 7.5内核整合QUIC与WiFi 8基础支持",
+      "summary": "Linux内核开发团队在7.5版本中合并了QUIC和WiFi 8的初始基础设施支持。",
+      "explain": "QUIC是一种新型网络协议，能提升数据传输速度和稳定性，减少延迟。",
+      "onsite": "可以核对Linux 7.5内核变更日志中是否明确提到QUIC和WiFi 8的基础设施合并。",
+      "question": "这些网络功能是作为独立模块还是集成在现有协议栈中？"
+    },
+    {
+      "source": "Network World",
+      "title": "Your GPUs are rented in one cloud and your data lives in another",
+      "date": "2026-12-21",
+      "topic": "AI 集群",
+      "url": "https://www.networkworld.com/article/4263157/your-gpus-are-rented-in-one-cloud-and-your-data-lives-in-another.html",
+      "headline": "AI算力与数据分居不同云环境",
+      "summary": "企业将GPU算力租用在专用AI云中，但核心数据仍保留在原有安全环境中。",
+      "explain": "cloud：指企业部署服务的网络环境，如公有云或私有云，不同云之间存在安全和管理差异。",
+      "onsite": "可以核对当前AI算力部署是否在专用GPU云中，而原始数据存储是否仍在本地或合规环境内。",
+      "question": "企业当前的GPU租用服务和数据存储是否属于同一云服务商？"
+    }
+  ],
+  "lab": {
+    "title": "Linux 的默认出口指向哪里？",
+    "task": "规划要求默认流量经 192.0.2.1，出口为 eno1。先读主路由表中的默认项。",
+    "why": "default 表示没有更具体匹配时使用的路由。via 指向下一跳网关，dev 指向本机出口。策略路由可能另选路由表。",
+    "cmd": "ip -4 route show default",
+    "ref": "https://man7.org/linux/man-pages/man8/ip-route.8.html",
+    "video": "https://www.learnlinux.tv/how-to-use-the-ip-command-in-linux-a-beginners-guide/",
+    "choices": [
+      "网关与出口都符合规划",
+      "默认项走了其他出口"
+    ],
+    "samples": [
+      "default via 192.0.2.1 dev eno1 metric 100",
+      "default via 198.51.100.1 dev eno2 metric 100"
+    ],
+    "notes": [
+      "主表符合规划。特定目标仍可用路由查询核对。",
+      "网关与接口都不同，先确认团队是否有意分流。"
+    ],
+    "english": [
+      "The main default route matches the plan.",
+      "The main default route points to a different interface."
+    ],
+    "first": 0
+  }
+}
