@@ -1,5 +1,6 @@
 {
   "dates": [
+    "2026-12-25",
     "2026-12-24",
     "2026-12-23",
     "2026-12-22",
@@ -13,6 +14,61 @@
     "2026-12-13"
   ],
   "recent": [
+    {
+      "date": "2026-12-25",
+      "number": 14,
+      "stories": [
+        {
+          "source": "Phoronix",
+          "title": "Mediated vGPU Driver For NVIDIA GSP-Based GPUs Rejected For The Linux Kernel",
+          "date": "2026-12-25",
+          "topic": "Linux 与工具",
+          "url": "https://www.phoronix.com/news/Mediated-vGPU-Driver-No",
+          "headline": "NVIDIA GSP显卡vGPU驱动被拒入Linux内核",
+          "summary": "NVIDIA提出为Turing架构后显卡开发vGPU驱动，计划被Linux内核团队拒绝。",
+          "explain": "GSP（GPU System Processor）是NVIDIA显卡中的专用处理器，负责管理GPU核心任务，该驱动旨在通过它实现虚拟化共享显卡资源。",
+          "onsite": "可以核对NVIDIA官方文档中是否明确提及GSP架构支持vGPU虚拟化方案。",
+          "question": "Turing架构之后的NVIDIA GPU是否仍使用GSP作为系统处理器？"
+        },
+        {
+          "source": "Kubernetes",
+          "title": "Kubernetes v1.38: Per-Pod PID Limits in Alpha",
+          "date": "2026-12-24",
+          "topic": "Linux 与工具",
+          "url": "https://kubernetes.io/blog/2026/12/23/kubernetes-v1-38-per-pod-pid-limits/",
+          "headline": "Kubernetes 1.38 推出 Pod 级 PID 限制功能",
+          "summary": "Kubernetes 团队在 v1.38 版本中引入了 Pod 级 PID 限制功能，允许每个 Pod 自定义进程 ID 限制。",
+          "explain": "PID 是进程标识符，每个进程在系统中都有一个唯一的 PID，用于管理运行中的程序。",
+          "onsite": "可以核对 Pod 资源定义中是否包含 spec.resources.limits.pids 字段以确认该功能启用状态",
+          "question": "spec.resources.requests.pids 是否支持？为何文档中明确指出不支持？"
+        }
+      ],
+      "lab": {
+        "title": "为什么两张网卡的 UP 含义不同？",
+        "task": "对照主机网卡的标志，检查驱动有没有报告底层链路。",
+        "why": "尖括号中的 UP 表示管理员启用接口，LOWER_UP 表示驱动报告底层链路就绪。两者可以同时成立，也可能只有前者。",
+        "cmd": "ip -br link show dev eno1",
+        "ref": "https://www.kernel.org/doc/html/latest/networking/operstates.html",
+        "video": "https://www.youtube.com/watch?v=6iHpIrRfbYk",
+        "choices": [
+          "管理员已启用，底层链路也有报告",
+          "管理员已启用，但没有载波"
+        ],
+        "samples": [
+          "eno1 UP 02:00:00:00:00:25 <UP,LOWER_UP>",
+          "eno1 DOWN 02:00:00:00:00:25 <NO-CARRIER,UP>"
+        ],
+        "notes": [
+          "下一步可以核对地址，不能据此确认应用可达。",
+          "保留输出，按端口映射和对端状态继续核对。"
+        ],
+        "english": [
+          "The interface is up and reports carrier.",
+          "The interface is enabled but reports no carrier."
+        ],
+        "first": 1
+      }
+    },
     {
       "date": "2026-12-24",
       "number": 13,
@@ -121,61 +177,6 @@
           "The driver lists seven GPUs. The inventory expects eight."
         ],
         "first": 1
-      }
-    },
-    {
-      "date": "2026-12-22",
-      "number": 11,
-      "stories": [
-        {
-          "source": "Phoronix",
-          "title": "Benchmarking The AI+Rust Created NVDRIVER Against Nouveau vs. NVIDIA R620 Linux GPU Drivers",
-          "date": "2026-12-22",
-          "topic": "Linux 与工具",
-          "url": "https://www.phoronix.com/review/nvdriver-benchmarks",
-          "headline": "AI生成的NVDRIVER驱动首次对比测试",
-          "summary": "Phoronix团队对AI生成的NVDRIVER与Nouveau及官方NVIDIA R620驱动进行了性能对比测试。",
-          "explain": "NVDRIVER是通过AI技术逆向工程生成的开源NVIDIA显卡驱动，它能兼容NVIDIA的OpenGL、Vulkan等用户空间组件，无需修改即可正常使用。",
-          "onsite": "可以核对NVDRIVER是否支持所有NVIDIA专有用户空间工具（如nvidia-smi）的正常运行，以验证其兼容性。",
-          "question": "NVDRIVER在哪些具体GPU架构上已通过测试？"
-        },
-        {
-          "source": "NVIDIA Developer",
-          "title": "Cut Diffusion Model Latency on RTX GPUs with Torch-TensorRT-RTX",
-          "date": "2026-12-18",
-          "topic": "AI 集群",
-          "url": "https://developer.nvidia.com/blog/cut-diffusion-model-latency-on-rtx-gpus-with-torch-tensorrt-rtx/",
-          "headline": "NVIDIA 推出新工具优化 RTX GPU 上扩散模型推理速度",
-          "summary": "NVIDIA 通过 Torch-TensorRT-RTX 工具链，提升 RTX GPU 上扩散模型的推理速度与内存效率。",
-          "explain": "TensorRT RTX 是 NVIDIA 开发的一种深度学习推理优化引擎，能将模型转换为更高效的计算形式，减少延迟并节省显存。",
-          "onsite": "可以核对 FLUX 3 Image Klein 模型在 FP8 精度下使用 Torch-TensorRT-RTX 生成图像的推理速度提升是否达到 3.30 倍。",
-          "question": "Torch-TensorRT-RTX 在 FP8 模型上的性能提升是否与模型规模和参数数量有关？"
-        }
-      ],
-      "lab": {
-        "title": "换过网卡，Linux 看见驱动了吗？",
-        "task": "团队请你从本机的 PCI 列表判断这张网卡是否已有驱动在用。",
-        "why": "lspci 列出 PCI 设备。-k 显示实际使用的内核驱动和可用模块。设备可见、驱动绑定与线缆有链路是三个不同问题。",
-        "cmd": "lspci -k",
-        "ref": "https://man7.org/linux/man-pages/man8/lspci.8.html",
-        "video": "https://www.youtube.com/watch?v=6iHpIrRfbYk",
-        "choices": [
-          "节选显示了正在使用的驱动",
-          "节选只列出了候选模块"
-        ],
-        "samples": [
-          "Ethernet controller: Intel Corporation X710\n  Kernel driver in use: i40e\n  Kernel modules: i40e",
-          "Ethernet controller: Intel Corporation X710\n  Kernel modules: i40e"
-        ],
-        "notes": [
-          "in use 表示设备已绑定该驱动。下一步再看网口是否出现。",
-          "仅有 modules 不能证明已经绑定，先看完整输出。"
-        ],
-        "english": [
-          "The adapter is using the i40e driver.",
-          "The excerpt lists a module but does not confirm the active driver."
-        ],
-        "first": 0
       }
     }
   ]
