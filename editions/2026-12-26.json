@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-26",
+  "number": 15,
+  "stories": [
+    {
+      "source": "Phoronix",
+      "title": "Linux 7.5 Makes Kernel Stack Traces More Straight-Away Useful With New Option",
+      "date": "2026-12-24",
+      "topic": "Linux 与工具",
+      "url": "https://www.phoronix.com/news/Linux-7.5-Non-MM",
+      "headline": "Linux 7.5 新增内核栈追踪源文件行号选项",
+      "summary": "Linux 7.5内核引入CONFIG_KALLSYMS_LINEINFO选项，使内核栈追踪能直接显示源文件和行号。",
+      "explain": "KALLSYMS_LINEINFO 是一个内核配置选项，能让系统在报错时直接显示代码所在的源文件和具体行号，帮助开发者快速定位问题。",
+      "onsite": "可以核对 Linux 7.5 内核源码中是否包含 CONFIG_KALLSYMS_LINEINFO 选项的定义。",
+      "question": "该选项在启用后是否会影响系统性能或占用额外内存？"
+    },
+    {
+      "source": "Kubernetes",
+      "title": "Kubernetes v1.38: Seccomp profiles from OCI registries (alpha)",
+      "date": "2026-12-23",
+      "topic": "Linux 与工具",
+      "url": "https://kubernetes.io/blog/2026/12/22/kubernetes-v1-38-seccomp-profiles-from-oci-registries-alpha/",
+      "headline": "Kubernetes 1.38 支持从 OCI 注册表拉取 seccomp 策略",
+      "summary": "Kubernetes 项目在 v1.38 版本中引入了从 OCI 注册表获取 seccomp 策略的功能，该功能处于 alpha 阶段。",
+      "explain": "Seccomp 是一种安全机制，通过限制容器可调用的系统调用，防止恶意行为或资源滥用，从而提升容器安全性。",
+      "onsite": "可以核对 Kubernetes v1.38 是否启用了 SecurityProfileOCI 特性门控，并确认容器运行时（如 CRI-O）是否支持该功能。",
+      "question": "该功能在容器运行时中具体如何合并来自注册表的策略与节点基础策略？"
+    }
+  ],
+  "lab": {
+    "title": "Ubuntu 装好后，IP 落在哪张网卡？",
+    "task": "交付表要求主机管理地址为 192.0.2.25/24，接口为 eno1。先看地址所在的那一行。",
+    "why": "接口名由系统识别，线缆标签由人维护。把 IP、接口名和物理口一一对照，才能看出接线和配置是否一致。",
+    "cmd": "ip -br -4 addr show",
+    "ref": "https://man7.org/linux/man-pages/man8/ip-address.8.html",
+    "video": "https://www.learnlinux.tv/how-to-use-the-ip-command-in-linux-a-beginners-guide/",
+    "choices": [
+      "地址在预期接口上",
+      "地址在另一张网卡上"
+    ],
+    "samples": [
+      "eno1  UP  192.0.2.25/24\neno2  UP  198.51.100.8/24",
+      "eno1  UP  198.51.100.8/24\neno2  UP  192.0.2.25/24"
+    ],
+    "notes": [
+      "eno1 的地址和前缀均符合表格，下一步再核对路由。",
+      "eno2 拿到了目标地址。先复核物理口和 MAC 映射，暂时别交换网线。"
+    ],
+    "english": [
+      "The expected address is on eno1.",
+      "The expected address appears on eno2. Please verify the port mapping."
+    ],
+    "first": 1
+  }
+}
