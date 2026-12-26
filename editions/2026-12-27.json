@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-27",
+  "number": 16,
+  "stories": [
+    {
+      "source": "Phoronix",
+      "title": "NTFS Driver Lands O_TMPFILE Support & Many Fixes For Linux 7.5",
+      "date": "2026-12-27",
+      "topic": "Linux 与工具",
+      "url": "https://www.phoronix.com/news/Linux-7.5-NTFS",
+      "headline": "Linux 7.5内核新增NTFS O_TMPFILE支持",
+      "summary": "Linux内核7.5版本的NTFS文件系统驱动加入了O_TMPFILE功能，并修复了多项bug。",
+      "explain": "O_TMPFILE是Linux中一种临时文件创建机制，允许在不写入磁盘的情况下先创建文件，提升文件操作效率和安全性。",
+      "onsite": "可以核对Linux 7.5内核发布计划中是否明确列出NTFS驱动的O_TMPFILE支持作为正式功能。",
+      "question": "O_TMPFILE在NTFS驱动中的具体实现是否与传统文件创建方式有性能差异？"
+    },
+    {
+      "source": "Kubernetes",
+      "title": "Kubernetes v1.38: kubectl user preferences (kuberc) are now stable",
+      "date": "2026-12-22",
+      "topic": "Linux 与工具",
+      "url": "https://kubernetes.io/blog/2026/12/21/kubernetes-v1-38-kubectl-kuberc-stable/",
+      "headline": "Kubernetes 1.38 推出 kuberc 配置稳定版",
+      "summary": "Kubernetes 团队在 v1.38 版本中将 kubectl 用户偏好功能 kuberc 宣布为稳定版本，支持用户自定义操作行为。",
+      "explain": "kuberc 是一个配置文件，允许用户设置 kubectl 的行为偏好，比如自动确认删除操作，避免误操作。",
+      "onsite": "可以核对 ~/.kube/kuberc 文件是否存在，确认其是否为 kubectl 默认生成的配置文件。",
+      "question": "kuberc 配置文件中如何定义安全操作的默认行为？"
+    }
+  ],
+  "lab": {
+    "title": "灯亮了，为什么还是走错网口？",
+    "task": "目标是存储地址 198.51.100.40，团队预期通过 eno2 访问。直接查看内核为这个目标选的路。",
+    "why": "dev 后面是出口接口，src 后面是本次选择的源地址。路由查询不会发出测试包，也不能证明对端可达。",
+    "cmd": "ip route get 198.51.100.40",
+    "ref": "https://man7.org/linux/man-pages/man8/ip-route.8.html",
+    "video": "https://www.learnlinux.tv/how-to-use-the-ip-command-in-linux-a-beginners-guide/",
+    "choices": [
+      "符合预期，出口为 eno2",
+      "路由选了另一张网卡"
+    ],
+    "samples": [
+      "198.51.100.40 dev eno2 src 198.51.100.10",
+      "198.51.100.40 via 192.0.2.1 dev eno1 src 192.0.2.25"
+    ],
+    "notes": [
+      "目标直连 eno2。要验证存储服务还需单独检查。",
+      "via 表示下一跳。这里经 eno1 走网关，先核对地址和更具体的路由。"
+    ],
+    "english": [
+      "The kernel selected eno2 for the storage destination.",
+      "The storage route uses eno1 via the gateway. Is that intended?"
+    ],
+    "first": 0
+  }
+}
