@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-28",
+  "number": 17,
+  "stories": [
+    {
+      "source": "Phoronix",
+      "title": "Microsoft Helps Optimize Linux Boot Process For Many-Core Systems",
+      "date": "2026-12-27",
+      "topic": "Linux 与工具",
+      "url": "https://www.phoronix.com/news/Linux-7.5-Workqueue",
+      "headline": "微软助力优化 Linux 多核系统启动过程",
+      "summary": "微软为 Linux 内核在多核服务器和虚拟机启动时的流程进行了微调优化。",
+      "explain": "workqueue 是 Linux 中一种任务调度机制，用于将工作负载分发到多个核心处理，避免单个核心过载。",
+      "onsite": "可以核对 Linux 内核文档中关于 workqueue 的启用配置项是否在多核系统中被明确提及。",
+      "question": "该优化是否仅针对特定核心数量或工作负载类型？"
+    },
+    {
+      "source": "CNCF",
+      "title": "Beyond one Pod per Agent: Inside Agent Substrate on Kubernetes",
+      "date": "2026-12-22",
+      "topic": "Linux 与工具",
+      "url": "https://www.cncf.io/blog/2026/12/21/beyond-one-pod-per-agent-inside-agent-substrate-on-kubernetes/",
+      "headline": "Agent Substrate 项目推出 Kubernetes 高频代理运行方案",
+      "summary": "CNCF 推出 Agent Substrate 项目，为 Kubernetes 提供支持 AI 代理高频启动与状态管理的运行时方案。",
+      "explain": "Actor 执行平面是指一个独立的运行环境，专门用于运行 AI 代理的代码和状态，与 Kubernetes 基础设施分离，提升响应速度和安全性。",
+      "onsite": "可以核对 Agent Substrate 是否支持通过 WorkerPool CRD 预热计算资源，并验证其与 Kubernetes 原生调度器的兼容性。",
+      "question": "Agent Substrate 中的 SandboxConfig CRD 是如何定义运行时二进制文件和资产的？"
+    }
+  ],
+  "lab": {
+    "title": "风扇在转，主机口有链路吗？",
+    "task": "BMC 正常，交换机同事想知道主机网卡的链路状态。看物理口 eno1 的驱动报告。",
+    "why": "ethtool 后面跟接口名即可读取状态。Link detected 只能说明驱动当前是否报告链路，无法单独确认是哪一端的问题。",
+    "cmd": "ethtool eno1",
+    "ref": "https://man7.org/linux/man-pages/man8/ethtool.8.html",
+    "video": "https://www.youtube.com/watch?v=6iHpIrRfbYk",
+    "choices": [
+      "网卡检测到链路",
+      "当前未检测到链路"
+    ],
+    "samples": [
+      "Speed: 10000Mb/s\nDuplex: Full\nLink detected: yes",
+      "Speed: Unknown!\nDuplex: Unknown! (255)\nLink detected: no"
+    ],
+    "notes": [
+      "可以继续核对地址和路由。链路存在并不保证 SSH 可用。",
+      "对照端口标签并请对端确认状态，不能直接认定模块损坏。"
+    ],
+    "english": [
+      "The host reports link at 10 Gb/s.",
+      "The host reports no link. Please check the switch port status."
+    ],
+    "first": 1
+  }
+}
