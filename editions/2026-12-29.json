@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-29",
+  "number": 18,
+  "stories": [
+    {
+      "source": "Phoronix",
+      "title": "The Many Great Graphics Driver Additions In Linux 7.5 From RDNA5 To Crescent Island",
+      "date": "2026-12-29",
+      "topic": "Linux 与工具",
+      "url": "https://www.phoronix.com/news/Linux-7.5-DRM-Graphics",
+      "headline": "Linux 7.5 更新加入多项显卡驱动支持",
+      "summary": "Linux 7.5 内核更新引入了针对 RDNA5 和 Crescent Island 等图形架构的驱动改进。",
+      "explain": "DRM（Direct Rendering Manager）是 Linux 内核中管理图形硬件直接渲染的子系统，负责让应用程序能直接访问显卡资源，提升图形性能和稳定性。",
+      "onsite": "可以核对 Linux 7.5 内核发布说明中是否明确列出 RDNA5 和 Crescent Island 的 DRM 驱动更新内容。",
+      "question": "RDNA5 和 Crescent Island 的 DRM 驱动更新是否包含对 AI/NPU 硬件的直接支持？"
+    },
+    {
+      "source": "CNCF",
+      "title": "Policy as code for multi-tenant AI inference with Kyverno and the Gateway API",
+      "date": "2026-12-28",
+      "topic": "AI 集群",
+      "url": "https://www.cncf.io/blog/2026/12/28/policy-as-code-for-multi-tenant-ai-inference-with-kyverno-and-the-gateway-api/",
+      "headline": "Kyverno 策略保障多租户 AI 推理安全",
+      "summary": "平台团队通过 Kyverno 和 Gateway API 实现对多租户 AI 推理的权限控制，确保各团队在共享集群中安全使用模型。",
+      "explain": "InferencePool 是一组模型服务容器，通过智能选择器为每个请求动态分配最优的容器实例，提升推理效率和资源利用率。",
+      "onsite": "可以核对各团队命名空间中是否存在 InferencePool 资源，确认其是否符合平台团队定义的模型使用清单。",
+      "question": "在规格表中，InferencePool 的 endpoint picker 选择逻辑是如何定义的？"
+    }
+  ],
+  "lab": {
+    "title": "有 IP 和网关，SSH 在监听吗？",
+    "task": "假设团队指定了 TCP 22，服务器有 192.0.2.25 这个 IPv4。查看本机监听地址。",
+    "why": "ss 显示套接字。-l 只列监听项，-n 保持数字端口，-t 选择 TCP，-4 限定 IPv4。未列出进程名时无法判断具体程序。",
+    "cmd": "ss -4lnt",
+    "ref": "https://man7.org/linux/man-pages/man8/ss.8.html",
+    "video": "https://www.learnlinux.tv/how-to-use-the-ip-command-in-linux-a-beginners-guide/",
+    "choices": [
+      "所有本机 IPv4 地址都在监听这个端口",
+      "这个监听项只接收回环地址的连接"
+    ],
+    "samples": [
+      "LISTEN  0  128  0.0.0.0:22  0.0.0.0:*",
+      "LISTEN  0  128  127.0.0.1:22  0.0.0.0:*"
+    ],
+    "notes": [
+      "0.0.0.0 是通配绑定。还需要核对防火墙和路径。",
+      "127.0.0.1 只供本机使用。核对服务绑定与其他监听项。"
+    ],
+    "english": [
+      "Port 22 is listening on all local IPv4 addresses.",
+      "The displayed port 22 listener is bound to loopback only."
+    ],
+    "first": 0
+  }
+}
