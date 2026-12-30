@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-30",
+  "number": 19,
+  "stories": [
+    {
+      "source": "Kubernetes",
+      "title": "Kubernetes v1.38: Scaling API Server Write Throughput by Cutting Allocations",
+      "date": "2026-12-30",
+      "topic": "Linux 与工具",
+      "url": "https://kubernetes.io/blog/2026/12/29/kubernetes-v1-38-api-server-write-throughput/",
+      "headline": "Kubernetes 1.38 优化 API 服务器写入性能",
+      "summary": "Kubernetes 团队通过减少内存分配，提升了 API 服务器的写入吞吐量。",
+      "explain": "Go garbage collection 是 Go 语言运行时自动管理内存回收的机制，当内存分配过多时，会引发性能瓶颈。",
+      "onsite": "可以核对 Kubernetes 1.38 版本中更新和补丁请求的内存分配减少比例是否达到 40%。",
+      "question": "规格表中是否明确列出写入路径内存分配下降的具体数值？"
+    },
+    {
+      "source": "Phoronix",
+      "title": "Con Kolivas Posts New MuQSS Scheduler Patches For The Linux Kernel",
+      "date": "2026-12-29",
+      "topic": "Linux 与工具",
+      "url": "https://www.phoronix.com/news/MuQSS-Linux-7.4-ck2",
+      "headline": "Con Kolivas 推出 MuQSS 调度器新补丁",
+      "summary": "Con Kolivas 为 Linux 内核维护了新的 MuQSS 调度器补丁集，延续其早期的调度器开发工作。",
+      "explain": "MuQSS 是一种 Linux 内核中的任务调度算法，决定 CPU 如何分配时间给不同程序，以提升系统响应速度和效率。",
+      "onsite": "可以核对 MuQSS 调度器在 Linux 7.4 内核版本中的具体更新内容和补丁编号。",
+      "question": "MuQSS 补丁集是否支持与现有 Linux 内核版本的兼容性测试？"
+    }
+  ],
+  "lab": {
+    "title": "交换机端口和网卡名称怎么对上？",
+    "task": "交付表里 eno1 的 MAC 最后两位是 25。这里只看独立物理口当前使用的地址。",
+    "why": "link/ether 后面是当前链路层地址。绑定、虚拟化或改写地址都可能影响对应关系，要结合资产表和对端记录。",
+    "cmd": "ip link show dev eno1",
+    "ref": "https://man7.org/linux/man-pages/man8/ip-link.8.html",
+    "video": "https://www.learnlinux.tv/how-to-use-the-ip-command-in-linux-a-beginners-guide/",
+    "choices": [
+      "当前 MAC 与表格一致",
+      "当前 MAC 需要重新核对"
+    ],
+    "samples": [
+      "2: eno1: <UP,LOWER_UP> mtu 1500\n   link/ether 02:00:00:00:00:25",
+      "2: eno1: <UP,LOWER_UP> mtu 1500\n   link/ether 02:00:00:00:00:52"
+    ],
+    "notes": [
+      "末尾 25 符合示例。如果要确认实际设备，请对照完整地址。",
+      "52 与表格不符，先查资产记录和接口映射。"
+    ],
+    "english": [
+      "The current MAC suffix matches the port sheet.",
+      "The MAC suffix differs from the port sheet. Please verify the mapping."
+    ],
+    "first": 1
+  }
+}
