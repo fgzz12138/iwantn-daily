@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-31",
+  "number": 20,
+  "stories": [
+    {
+      "source": "Phoronix",
+      "title": "Linux 7.5 Improves Support For 15 Year Old ASUS Transformer Tablets",
+      "date": "2026-12-31",
+      "topic": "Linux 与工具",
+      "url": "https://www.phoronix.com/news/Linux-7.5-ASUS-TF-Tablets",
+      "headline": "Linux 7.5 增加对老旧 ASUS 变形平板驱动支持",
+      "summary": "Linux 7.5 内核计划引入 ASUS 变形平板的驱动支持，提升上游 Linux 对该类设备的兼容性。",
+      "explain": "驱动（driver）是指让操作系统能识别并控制硬件设备的软件模块，比如让电脑能读取或操作摄像头、网卡等。",
+      "onsite": "可以核对 Linux 7.5 内核发布计划中是否明确列出 ASUS Transformer 平板驱动的加入内容。",
+      "question": "Linux 7.5 内核的驱动更新具体针对哪些 ASUS Transformer 平板型号？"
+    },
+    {
+      "source": "ServeTheHome",
+      "title": "Microsoft Azure HDv2 Hardware AMD EPYC 9006 Venice Node",
+      "date": "2026-12-30",
+      "topic": "服务器与运维",
+      "url": "https://www.servethehome.com/microsoft-azure-hdv2-hardware-amd-epyc-9006-venice-node/",
+      "headline": "微软Azure HDv2服务器采用AMD EPYC 9006处理器",
+      "summary": "微软在SC26展会上展示了其Azure HDv2服务器，搭载AMD EPYC 9006 Venice架构处理器。",
+      "explain": "XGMI是AMD用于芯片间高速通信的专用接口技术，可让多个CPU核心直接互联，提升并行计算效率。",
+      "onsite": "可以核对服务器主板上是否可见两条XGMI连接线，确认其从风扇侧引出，以验证多芯片互联设计。",
+      "question": "该服务器中‘500+ cores’具体是指每颗CPU的线程数还是整个节点的总核心数？"
+    }
+  ],
+  "lab": {
+    "title": "两端都写了 Jumbo Frame 吗？",
+    "task": "存储网的接口规划要求 MTU 9000。这次先检查主机端 eno2 的设置。",
+    "why": "MTU 表示接口可承载的最大传输单元。端点数值一致也不能证明整条路径都支持相同大小。",
+    "cmd": "ip link show dev eno2",
+    "ref": "https://man7.org/linux/man-pages/man8/ip-link.8.html",
+    "video": "https://www.learnlinux.tv/how-to-use-the-ip-command-in-linux-a-beginners-guide/",
+    "choices": [
+      "主机端符合 9000 的规划",
+      "主机端与规划不符"
+    ],
+    "samples": [
+      "3: eno2: <UP,LOWER_UP> mtu 9000 state UP",
+      "3: eno2: <UP,LOWER_UP> mtu 1500 state UP"
+    ],
+    "notes": [
+      "本机设为 9000。下一步要和团队核对中间设备及对端。",
+      "1500 小于 9000。先确认目标接口和规划版本，不要直接改生产配置。"
+    ],
+    "english": [
+      "The host MTU matches 9000. End-to-end support is unverified.",
+      "The host MTU is 1500, while the plan says 9000."
+    ],
+    "first": 0
+  }
+}

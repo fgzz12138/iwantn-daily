@@ -1,5 +1,6 @@
 {
   "dates": [
+    "2026-12-31",
     "2026-12-30",
     "2026-12-29",
     "2026-12-28",
@@ -19,6 +20,61 @@
     "2026-12-13"
   ],
   "recent": [
+    {
+      "date": "2026-12-31",
+      "number": 20,
+      "stories": [
+        {
+          "source": "Phoronix",
+          "title": "Linux 7.5 Improves Support For 15 Year Old ASUS Transformer Tablets",
+          "date": "2026-12-31",
+          "topic": "Linux 与工具",
+          "url": "https://www.phoronix.com/news/Linux-7.5-ASUS-TF-Tablets",
+          "headline": "Linux 7.5 增加对老旧 ASUS 变形平板驱动支持",
+          "summary": "Linux 7.5 内核计划引入 ASUS 变形平板的驱动支持，提升上游 Linux 对该类设备的兼容性。",
+          "explain": "驱动（driver）是指让操作系统能识别并控制硬件设备的软件模块，比如让电脑能读取或操作摄像头、网卡等。",
+          "onsite": "可以核对 Linux 7.5 内核发布计划中是否明确列出 ASUS Transformer 平板驱动的加入内容。",
+          "question": "Linux 7.5 内核的驱动更新具体针对哪些 ASUS Transformer 平板型号？"
+        },
+        {
+          "source": "ServeTheHome",
+          "title": "Microsoft Azure HDv2 Hardware AMD EPYC 9006 Venice Node",
+          "date": "2026-12-30",
+          "topic": "服务器与运维",
+          "url": "https://www.servethehome.com/microsoft-azure-hdv2-hardware-amd-epyc-9006-venice-node/",
+          "headline": "微软Azure HDv2服务器采用AMD EPYC 9006处理器",
+          "summary": "微软在SC26展会上展示了其Azure HDv2服务器，搭载AMD EPYC 9006 Venice架构处理器。",
+          "explain": "XGMI是AMD用于芯片间高速通信的专用接口技术，可让多个CPU核心直接互联，提升并行计算效率。",
+          "onsite": "可以核对服务器主板上是否可见两条XGMI连接线，确认其从风扇侧引出，以验证多芯片互联设计。",
+          "question": "该服务器中‘500+ cores’具体是指每颗CPU的线程数还是整个节点的总核心数？"
+        }
+      ],
+      "lab": {
+        "title": "两端都写了 Jumbo Frame 吗？",
+        "task": "存储网的接口规划要求 MTU 9000。这次先检查主机端 eno2 的设置。",
+        "why": "MTU 表示接口可承载的最大传输单元。端点数值一致也不能证明整条路径都支持相同大小。",
+        "cmd": "ip link show dev eno2",
+        "ref": "https://man7.org/linux/man-pages/man8/ip-link.8.html",
+        "video": "https://www.learnlinux.tv/how-to-use-the-ip-command-in-linux-a-beginners-guide/",
+        "choices": [
+          "主机端符合 9000 的规划",
+          "主机端与规划不符"
+        ],
+        "samples": [
+          "3: eno2: <UP,LOWER_UP> mtu 9000 state UP",
+          "3: eno2: <UP,LOWER_UP> mtu 1500 state UP"
+        ],
+        "notes": [
+          "本机设为 9000。下一步要和团队核对中间设备及对端。",
+          "1500 小于 9000。先确认目标接口和规划版本，不要直接改生产配置。"
+        ],
+        "english": [
+          "The host MTU matches 9000. End-to-end support is unverified.",
+          "The host MTU is 1500, while the plan says 9000."
+        ],
+        "first": 0
+      }
+    },
     {
       "date": "2026-12-30",
       "number": 19,
@@ -127,61 +183,6 @@
           "The displayed port 22 listener is bound to loopback only."
         ],
         "first": 0
-      }
-    },
-    {
-      "date": "2026-12-28",
-      "number": 17,
-      "stories": [
-        {
-          "source": "Phoronix",
-          "title": "Microsoft Helps Optimize Linux Boot Process For Many-Core Systems",
-          "date": "2026-12-27",
-          "topic": "Linux 与工具",
-          "url": "https://www.phoronix.com/news/Linux-7.5-Workqueue",
-          "headline": "微软助力优化 Linux 多核系统启动过程",
-          "summary": "微软为 Linux 内核在多核服务器和虚拟机启动时的流程进行了微调优化。",
-          "explain": "workqueue 是 Linux 中一种任务调度机制，用于将工作负载分发到多个核心处理，避免单个核心过载。",
-          "onsite": "可以核对 Linux 内核文档中关于 workqueue 的启用配置项是否在多核系统中被明确提及。",
-          "question": "该优化是否仅针对特定核心数量或工作负载类型？"
-        },
-        {
-          "source": "CNCF",
-          "title": "Beyond one Pod per Agent: Inside Agent Substrate on Kubernetes",
-          "date": "2026-12-22",
-          "topic": "Linux 与工具",
-          "url": "https://www.cncf.io/blog/2026/12/21/beyond-one-pod-per-agent-inside-agent-substrate-on-kubernetes/",
-          "headline": "Agent Substrate 项目推出 Kubernetes 高频代理运行方案",
-          "summary": "CNCF 推出 Agent Substrate 项目，为 Kubernetes 提供支持 AI 代理高频启动与状态管理的运行时方案。",
-          "explain": "Actor 执行平面是指一个独立的运行环境，专门用于运行 AI 代理的代码和状态，与 Kubernetes 基础设施分离，提升响应速度和安全性。",
-          "onsite": "可以核对 Agent Substrate 是否支持通过 WorkerPool CRD 预热计算资源，并验证其与 Kubernetes 原生调度器的兼容性。",
-          "question": "Agent Substrate 中的 SandboxConfig CRD 是如何定义运行时二进制文件和资产的？"
-        }
-      ],
-      "lab": {
-        "title": "风扇在转，主机口有链路吗？",
-        "task": "BMC 正常，交换机同事想知道主机网卡的链路状态。看物理口 eno1 的驱动报告。",
-        "why": "ethtool 后面跟接口名即可读取状态。Link detected 只能说明驱动当前是否报告链路，无法单独确认是哪一端的问题。",
-        "cmd": "ethtool eno1",
-        "ref": "https://man7.org/linux/man-pages/man8/ethtool.8.html",
-        "video": "https://www.youtube.com/watch?v=6iHpIrRfbYk",
-        "choices": [
-          "网卡检测到链路",
-          "当前未检测到链路"
-        ],
-        "samples": [
-          "Speed: 10000Mb/s\nDuplex: Full\nLink detected: yes",
-          "Speed: Unknown!\nDuplex: Unknown! (255)\nLink detected: no"
-        ],
-        "notes": [
-          "可以继续核对地址和路由。链路存在并不保证 SSH 可用。",
-          "对照端口标签并请对端确认状态，不能直接认定模块损坏。"
-        ],
-        "english": [
-          "The host reports link at 10 Gb/s.",
-          "The host reports no link. Please check the switch port status."
-        ],
-        "first": 1
       }
     }
   ]
