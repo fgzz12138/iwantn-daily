@@ -1,5 +1,6 @@
 {
   "dates": [
+    "2027-01-01",
     "2026-12-31",
     "2026-12-30",
     "2026-12-29",
@@ -20,6 +21,61 @@
     "2026-12-13"
   ],
   "recent": [
+    {
+      "date": "2027-01-01",
+      "number": 21,
+      "stories": [
+        {
+          "source": "Phoronix",
+          "title": "Linux 7.5 Introduces New Driver For RGB LEDs ON ASUS NVMe Enclosures",
+          "date": "2026-12-31",
+          "topic": "服务器与运维",
+          "url": "https://www.phoronix.com/news/ASUS-Aura-RGB-LED-Linux-7.5",
+          "headline": "Linux 7.5支持ASUS NVMe设备RGB灯控",
+          "summary": "ASUS为ROG STRIX Arion等NVMe外接盒添加了新驱动，Linux 7.5版本开始支持通过系统控制RGB灯效。",
+          "explain": "SCSI是计算机中用于连接存储设备的标准协议，该驱动让Linux能通过SCSI接口读取并控制ASUS外接盒的RGB灯。",
+          "onsite": "可以核对ROG STRIX Arion外接盒是否标注支持SCSI接口和RGB灯控功能。",
+          "question": "ASUS官方规格表中是否明确列出该驱动支持的具体NVMe外接盒型号？"
+        },
+        {
+          "source": "Kubernetes",
+          "title": "Kubernetes v1.38: Reporting Node Drain Progress",
+          "date": "2027-01-01",
+          "topic": "Linux 与工具",
+          "url": "https://kubernetes.io/blog/2026/12/31/kubernetes-v1-38-kubectl-drain-node-conditions/",
+          "headline": "Kubernetes 1.38 新增节点驱逐状态信号",
+          "summary": "Kubernetes 团队在 v1.38 版本中引入了节点驱逐状态的生命周期条件。该功能使管理员可明确查看节点驱逐操作的进行与完成状态。",
+          "explain": "DrainInProgress 指节点正在被驱逐，表示系统正在将运行中的 Pod 迁移或终止，以准备节点下线或维护。",
+          "onsite": "可以核对节点的 DrainInProgress 和 Drained 状态条件是否在执行 kubectl drain 命令后出现并更新，以确认驱逐流程的实时状态。",
+          "question": "Drained 状态的触发条件是什么？是否需要满足特定的驱逐策略才能进入该状态？"
+        }
+      ],
+      "lab": {
+        "title": "同网段的邻居找到了吗？",
+        "task": "本机尝试联系直连网关后，查看 IPv4 邻居表，判断地址解析是否成功。",
+        "why": "邻居表记录同一链路上 IP 和链路层地址的关系。FAILED 表示这次解析失败，不能凭此判断网关已经关机。",
+        "cmd": "ip neigh show dev eno1",
+        "ref": "https://man7.org/linux/man-pages/man8/ip-neighbour.8.html",
+        "video": "https://www.learnlinux.tv/how-to-use-the-ip-command-in-linux-a-beginners-guide/",
+        "choices": [
+          "近期确认过邻居可达",
+          "这次地址解析失败"
+        ],
+        "samples": [
+          "192.0.2.1 lladdr 02:00:00:00:00:01 REACHABLE",
+          "192.0.2.1 FAILED"
+        ],
+        "notes": [
+          "能看到链路层地址和 REACHABLE。外部网络仍需另外验证。",
+          "先请网络同事核对 VLAN、网关地址和对应的交换机端口。"
+        ],
+        "english": [
+          "The gateway neighbor is marked reachable.",
+          "Neighbor resolution failed for the gateway. Could we verify the VLAN?"
+        ],
+        "first": 1
+      }
+    },
     {
       "date": "2026-12-31",
       "number": 20,
@@ -128,61 +184,6 @@
           "The MAC suffix differs from the port sheet. Please verify the mapping."
         ],
         "first": 1
-      }
-    },
-    {
-      "date": "2026-12-29",
-      "number": 18,
-      "stories": [
-        {
-          "source": "Phoronix",
-          "title": "The Many Great Graphics Driver Additions In Linux 7.5 From RDNA5 To Crescent Island",
-          "date": "2026-12-29",
-          "topic": "Linux 与工具",
-          "url": "https://www.phoronix.com/news/Linux-7.5-DRM-Graphics",
-          "headline": "Linux 7.5 更新加入多项显卡驱动支持",
-          "summary": "Linux 7.5 内核更新引入了针对 RDNA5 和 Crescent Island 等图形架构的驱动改进。",
-          "explain": "DRM（Direct Rendering Manager）是 Linux 内核中管理图形硬件直接渲染的子系统，负责让应用程序能直接访问显卡资源，提升图形性能和稳定性。",
-          "onsite": "可以核对 Linux 7.5 内核发布说明中是否明确列出 RDNA5 和 Crescent Island 的 DRM 驱动更新内容。",
-          "question": "RDNA5 和 Crescent Island 的 DRM 驱动更新是否包含对 AI/NPU 硬件的直接支持？"
-        },
-        {
-          "source": "CNCF",
-          "title": "Policy as code for multi-tenant AI inference with Kyverno and the Gateway API",
-          "date": "2026-12-28",
-          "topic": "AI 集群",
-          "url": "https://www.cncf.io/blog/2026/12/28/policy-as-code-for-multi-tenant-ai-inference-with-kyverno-and-the-gateway-api/",
-          "headline": "Kyverno 策略保障多租户 AI 推理安全",
-          "summary": "平台团队通过 Kyverno 和 Gateway API 实现对多租户 AI 推理的权限控制，确保各团队在共享集群中安全使用模型。",
-          "explain": "InferencePool 是一组模型服务容器，通过智能选择器为每个请求动态分配最优的容器实例，提升推理效率和资源利用率。",
-          "onsite": "可以核对各团队命名空间中是否存在 InferencePool 资源，确认其是否符合平台团队定义的模型使用清单。",
-          "question": "在规格表中，InferencePool 的 endpoint picker 选择逻辑是如何定义的？"
-        }
-      ],
-      "lab": {
-        "title": "有 IP 和网关，SSH 在监听吗？",
-        "task": "假设团队指定了 TCP 22，服务器有 192.0.2.25 这个 IPv4。查看本机监听地址。",
-        "why": "ss 显示套接字。-l 只列监听项，-n 保持数字端口，-t 选择 TCP，-4 限定 IPv4。未列出进程名时无法判断具体程序。",
-        "cmd": "ss -4lnt",
-        "ref": "https://man7.org/linux/man-pages/man8/ss.8.html",
-        "video": "https://www.learnlinux.tv/how-to-use-the-ip-command-in-linux-a-beginners-guide/",
-        "choices": [
-          "所有本机 IPv4 地址都在监听这个端口",
-          "这个监听项只接收回环地址的连接"
-        ],
-        "samples": [
-          "LISTEN  0  128  0.0.0.0:22  0.0.0.0:*",
-          "LISTEN  0  128  127.0.0.1:22  0.0.0.0:*"
-        ],
-        "notes": [
-          "0.0.0.0 是通配绑定。还需要核对防火墙和路径。",
-          "127.0.0.1 只供本机使用。核对服务绑定与其他监听项。"
-        ],
-        "english": [
-          "Port 22 is listening on all local IPv4 addresses.",
-          "The displayed port 22 listener is bound to loopback only."
-        ],
-        "first": 0
       }
     }
   ]
