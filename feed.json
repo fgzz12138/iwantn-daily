@@ -1,5 +1,6 @@
 {
   "dates": [
+    "2027-01-02",
     "2027-01-01",
     "2026-12-31",
     "2026-12-30",
@@ -21,6 +22,61 @@
     "2026-12-13"
   ],
   "recent": [
+    {
+      "date": "2027-01-02",
+      "number": 22,
+      "stories": [
+        {
+          "source": "Phoronix",
+          "title": "Linux 7.5 Continues Hardening The Network Code Against Malicious APs",
+          "date": "2027-01-02",
+          "topic": "Linux 与工具",
+          "url": "https://www.phoronix.com/news/Linux-7.5-More-Networking",
+          "headline": "Linux 7.5 增强对抗恶意 WiFi 路由器能力",
+          "summary": "Linux 内核 7.5 版本持续优化网络代码，加强了对恶意 WiFi 路由器的防护机制。",
+          "explain": "AP（Access Point）是无线网络中的接入点，恶意 AP 可能伪装成合法网络诱骗用户连接，Linux 7.5 通过更新代码提升识别和阻断能力。",
+          "onsite": "可以核对 Linux 7.5 内核文档中关于 WiFi 驱动和网络子系统安全更新的具体描述，确认是否包含对恶意 AP 的检测与响应机制。",
+          "question": "Linux 7.5 的网络安全更新中，具体针对哪些类型的恶意 AP 行为进行了防护？"
+        },
+        {
+          "source": "CNCF",
+          "title": "Running shared MCP memory for coding agents on Kubernetes: Stateless replicas, lease coordination, and guardrails",
+          "date": "2026-12-29",
+          "topic": "Linux 与工具",
+          "url": "https://www.cncf.io/blog/2026/12/29/running-shared-mcp-memory-for-coding-agents-on-kubernetes-stateless-replicas-lease-coordination-and-guardrails/",
+          "headline": "Kubernetes支持共享MCP内存服务的协调机制",
+          "summary": "CNCF团队提出在Kubernetes上运行共享MCP内存服务的方案，通过副本协调和速率限制策略实现稳定运行。",
+          "explain": "MCP（Model Context Protocol）是AI编码代理之间共享上下文的协议，用于在不同系统间传递模型的上下文信息。",
+          "onsite": "可以核对每个副本的速率限制配置是否按活副本数量动态分配，确保请求不会因分摊而被误拒。",
+          "question": "共享MCP服务中，速率限制的总容量是按副本数量动态调整的吗？"
+        }
+      ],
+      "lab": {
+        "title": "带内正常，为什么域名打不开？",
+        "task": "假设主机使用 systemd-resolved。查看 eno1 当前的 DNS 设置，规划指定服务器为 192.0.2.53。",
+        "why": "DNS 把名字解析成地址。resolvectl status 展示设置，这条命令不会验证一次真实的域名查询。",
+        "cmd": "resolvectl status eno1",
+        "ref": "https://www.freedesktop.org/software/systemd/man/latest/resolvectl.html",
+        "video": "https://www.learnlinux.tv/how-to-use-the-ip-command-in-linux-a-beginners-guide/",
+        "choices": [
+          "当前 DNS 符合规划",
+          "当前选中的 DNS 与规划不同"
+        ],
+        "samples": [
+          "Link 2 (eno1)\nCurrent DNS Server: 192.0.2.53",
+          "Link 2 (eno1)\nCurrent DNS Server: 198.51.100.53"
+        ],
+        "notes": [
+          "数值匹配，仍要区分域名、解析结果和服务本身。",
+          "先核对是否有其他链路或自动配置提供了不同的 DNS。"
+        ],
+        "english": [
+          "The current per-link DNS server matches the plan.",
+          "The selected DNS server differs from the documented address."
+        ],
+        "first": 0
+      }
+    },
     {
       "date": "2027-01-01",
       "number": 21,
@@ -129,61 +185,6 @@
           "The host MTU is 1500, while the plan says 9000."
         ],
         "first": 0
-      }
-    },
-    {
-      "date": "2026-12-30",
-      "number": 19,
-      "stories": [
-        {
-          "source": "Kubernetes",
-          "title": "Kubernetes v1.38: Scaling API Server Write Throughput by Cutting Allocations",
-          "date": "2026-12-30",
-          "topic": "Linux 与工具",
-          "url": "https://kubernetes.io/blog/2026/12/29/kubernetes-v1-38-api-server-write-throughput/",
-          "headline": "Kubernetes 1.38 优化 API 服务器写入性能",
-          "summary": "Kubernetes 团队通过减少内存分配，提升了 API 服务器的写入吞吐量。",
-          "explain": "Go garbage collection 是 Go 语言运行时自动管理内存回收的机制，当内存分配过多时，会引发性能瓶颈。",
-          "onsite": "可以核对 Kubernetes 1.38 版本中更新和补丁请求的内存分配减少比例是否达到 40%。",
-          "question": "规格表中是否明确列出写入路径内存分配下降的具体数值？"
-        },
-        {
-          "source": "Phoronix",
-          "title": "Con Kolivas Posts New MuQSS Scheduler Patches For The Linux Kernel",
-          "date": "2026-12-29",
-          "topic": "Linux 与工具",
-          "url": "https://www.phoronix.com/news/MuQSS-Linux-7.4-ck2",
-          "headline": "Con Kolivas 推出 MuQSS 调度器新补丁",
-          "summary": "Con Kolivas 为 Linux 内核维护了新的 MuQSS 调度器补丁集，延续其早期的调度器开发工作。",
-          "explain": "MuQSS 是一种 Linux 内核中的任务调度算法，决定 CPU 如何分配时间给不同程序，以提升系统响应速度和效率。",
-          "onsite": "可以核对 MuQSS 调度器在 Linux 7.4 内核版本中的具体更新内容和补丁编号。",
-          "question": "MuQSS 补丁集是否支持与现有 Linux 内核版本的兼容性测试？"
-        }
-      ],
-      "lab": {
-        "title": "交换机端口和网卡名称怎么对上？",
-        "task": "交付表里 eno1 的 MAC 最后两位是 25。这里只看独立物理口当前使用的地址。",
-        "why": "link/ether 后面是当前链路层地址。绑定、虚拟化或改写地址都可能影响对应关系，要结合资产表和对端记录。",
-        "cmd": "ip link show dev eno1",
-        "ref": "https://man7.org/linux/man-pages/man8/ip-link.8.html",
-        "video": "https://www.learnlinux.tv/how-to-use-the-ip-command-in-linux-a-beginners-guide/",
-        "choices": [
-          "当前 MAC 与表格一致",
-          "当前 MAC 需要重新核对"
-        ],
-        "samples": [
-          "2: eno1: <UP,LOWER_UP> mtu 1500\n   link/ether 02:00:00:00:00:25",
-          "2: eno1: <UP,LOWER_UP> mtu 1500\n   link/ether 02:00:00:00:00:52"
-        ],
-        "notes": [
-          "末尾 25 符合示例。如果要确认实际设备，请对照完整地址。",
-          "52 与表格不符，先查资产记录和接口映射。"
-        ],
-        "english": [
-          "The current MAC suffix matches the port sheet.",
-          "The MAC suffix differs from the port sheet. Please verify the mapping."
-        ],
-        "first": 1
       }
     }
   ]
